@@ -7,6 +7,12 @@
 <meta property="og:title" content="バーチャル麺屋おあしす">
 <meta property="og:description" content="ヘッドホンで聴く、ラーメン屋のカウンター。家系、二郎系、喜多方から、今日の一杯を選べます。">
 <link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="麺屋おあしす">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0e4b4a">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>バーチャル麺屋おあしす</title>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
@@ -24,6 +30,9 @@ main a{overflow:hidden}main svg{display:block;width:100%;max-height:52vh;overflo
 h2{font:400 clamp(25px,2.6vw,34px)/1.2 "Dela Gothic One","Noto Sans CJK JP",sans-serif;margin:0}.t p{margin:0;max-width:34em;text-wrap:pretty}
 .go{margin-top:6px;background:var(--y);color:#1d1512;font-weight:900;font-size:18px;padding:10px 22px;border-radius:8px}
 main a:hover .go{filter:brightness(1.08)}main a:focus-visible{outline:5px solid var(--y);outline-offset:-9px}
+#a2h{margin-top:10px}#a2h[open] summary{margin-bottom:6px}
+#a2h summary{display:inline-flex;align-items:center;min-height:44px;padding:6px 18px;border:2px solid currentColor;border-radius:8px;font-weight:900;cursor:pointer;list-style:none}#a2h summary::-webkit-details-marker{display:none}
+#a2h p{margin:0 0 8px}#a2hb{font:900 17px/1.4 inherit;font-family:inherit;min-height:44px;padding:8px 18px;border:0;border-radius:8px;background:#ffc62e;color:#1d1512;cursor:pointer}
 footer{padding-block:16px calc(env(safe-area-inset-bottom,0px) + 18px);font-size:14px;color:var(--sub)}footer p{margin:0}
 main a:first-child .t{padding-left:max(5vw,16px,env(safe-area-inset-left,0px))}main a:last-child .t{padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}main a{flex-direction:row;align-items:stretch}main svg{width:46%;flex:none;max-height:none}main a .t,main a:first-child .t,main a:last-child .t{padding:18px max(5vw,16px) 18px 22px;justify-content:center;position:relative;background:var(--c)}}
@@ -31,7 +40,12 @@ main a:first-child .t{padding-left:max(5vw,16px,env(safe-area-inset-left,0px))}m
 </style>
 </head>
 <body>
-<header><h1>バーチャル麺屋おあしす</h1><p>ヘッドホンやイヤホンで聴く、ラーメン屋のカウンターです。今日はどの店にしますか？</p></header>
+<header><h1>バーチャル麺屋おあしす</h1><p>ヘッドホンやイヤホンで聴く、ラーメン屋のカウンターです。今日はどの店にしますか？</p>
+<details id="a2h"><summary>ホーム画面に追加</summary><div>
+<p>ホーム画面に置くと、次からアイコンを押すだけで入れます。</p>
+<p><button type="button" id="a2hb" hidden>ホーム画面に追加する</button></p>
+<p>Android（Chrome）：右上の「︙」から「ホーム画面に追加」<br>iPhone（Safari）：共有ボタンから「ホーム画面に追加」</p>
+</div></details></header>
 <main>
 <a href="iekei.html" style="--c:#0e4b4a;--y:#ffc62e"><svg viewBox="0 0 400 340" aria-hidden="true"><rect x="-700" width="1800" height="340" fill="#0b3a39"/><circle cx="200" cy="170" r="150" fill="#ffe39a" opacity=".16"/><circle cx="200" cy="180" r="98" fill="#ffe39a" opacity=".2"/><path d="M34 0V262" stroke="#5a3a20" stroke-width="7"/><path d="M366 0V262" stroke="#5a3a20" stroke-width="7"/><rect x="-700" y="14" width="1800" height="12" fill="#5a3a20"/>
 <path d="M22 24H378V132q-22 10-44 2t-45 0-45 2-44-2-45 2-45-2-44 2-44-4Z" fill="#000" opacity=".25" transform="translate(5 8)"/><path d="M22 24H378V132q-22 10-44 2t-45 0-45 2-44-2-45 2-45-2-44 2-44-4Z" fill="#ffc62e"/><path d="M22 24H378V36H22Z" fill="#000" opacity=".12"/><path d="M100 44V140" stroke="#000" stroke-opacity=".28" stroke-width="3"/><path d="M200 44V140" stroke="#000" stroke-opacity=".28" stroke-width="3"/><path d="M300 44V140" stroke="#000" stroke-opacity=".28" stroke-width="3"/><g font-family="'Dela Gothic One','Noto Sans CJK JP',sans-serif" font-size="58" font-weight="900" text-anchor="middle" fill="#10211f"><text x="150" y="96">家</text><text x="250" y="96">系</text></g>
@@ -59,5 +73,12 @@ main a:first-child .t{padding-left:max(5vw,16px,env(safe-area-inset-left,0px))}m
 <g fill="#e9f5cf" stroke="#74aa3f" stroke-width="1.800"><circle cx="-12" cy="-8" r="3.200"/><circle cx="-4" cy="-3" r="2.800"/><circle cx="-20" cy="-3" r="3"/><circle cx="24" cy="-5" r="3"/><circle cx="33" cy="-2" r="2.600"/></g></g></svg><div class="t"><h2>喜多方</h2><p>雪の朝の、静かな食堂です。注文すると、店主が目の前で、粉から麺を打ってくれます。</p><span class="go">喜多方に入る</span></div></a>
 </main>
 <footer><p>音が出ます。最初は音量を小さめにしてください。どれも架空の店で、実在の店とは関係ありません。　© 麺屋おあしす (Menya Oasis)</p></footer>
+<script>
+{const d=document.getElementById('a2h'),b=document.getElementById('a2hb');let ev;
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)d.hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;b.hidden=false});
+b.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;b.hidden=true};
+addEventListener('appinstalled',()=>d.hidden=true)}
+</script>
 </body>
 </html>
