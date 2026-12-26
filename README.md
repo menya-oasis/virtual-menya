@@ -20,6 +20,7 @@
 | `index.html` | ページ本体 |
 | `voice/` | 店主・店員・お客さんの声と、食べる音 (`voice/CREDITS.txt`) |
 | `radio/` | 店のラジオの曲 (`radio/CREDITS.txt`) |
+| `fx/` | ExoSpaceの Pro 14 v2 と AIR 9 の処理 (選んだときだけ読み込む) |
 
 ## クレジット
 
@@ -27,7 +28,7 @@
 - お客さんの声: VOICEVOX:雀松朱司、VOICEVOX:麒ヶ島宗麟
 - ラジオの曲: しゃろう
 - 食べる音: diggy、marcjunker、scottc6115 (Freesound、CC0)
-- 立体音響: ExoSpace ROOM
+- 立体音響: ExoSpace (ROOM、Pro 14 v2、AIR 9)
 
 ## 権利
 
