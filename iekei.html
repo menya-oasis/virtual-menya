@@ -952,15 +952,15 @@ const SC={
 let lastSc='';function calls(){const m=MODES[mode];if(!m.call)return;const l=(seq.length?['matte','ticket','men']:['enter','matte','ticket','men']).filter(x=>x!==lastSc),k=l[Math.floor(Math.random()*l.length)];lastSc=k;let d;if(k==='enter'){fire(by('door'));d=SC.ira()}else d=SC[k]();at(d+m.call[0]*.5+Math.random()*(m.call[1]-m.call[0]),calls)}
 /* 1番さん・3番さん: 来店 → お好み → ライス → 復唱 → 先にご飯 → 提供 → 食べる → 退店 → 片付け → 次の人 */
 const GUEST=[{k:'gl',n:1,v:'d'},{k:'gr',n:3,v:'f'}],ORD=[[[2,2,2],'g_o222','固め、濃いめ、多めで'],[[1,1,1],'g_o111','全部ふつうで'],[[2,1,1],'g_o211','麺固めで'],[[1,2,2],'g_o122','濃いめ、多めで'],[[2,2,1],'g_o221','固め、濃いめで']];
-let gen=0;const GONE={},zz=(s,tok)=>new Promise((ok,ng)=>timers.push(setTimeout(()=>on&&tok===gen?ok():ng(GONE),s*1000)));
+let gen=0,meSaid=1;const GONE={},zz=(s,tok)=>new Promise((ok,ng)=>timers.push(setTimeout(()=>on&&tok===gen?ok():ng(GONE),s*1000)));
 async function waitFree(w,d,tok){for(let i=0;i<9;i++){const t=freeAt(w,d)-nowS();if(t<=.06)return;await zz(t,tok)}}
 async function talk(w,n,g,tok){let v=W(w);if(!line(v,n))return;const d=line(v,n).duration;if(crew()&&freeAt(v,d)-nowS()>4)v=['sa','sb','master'].filter(x=>line(x,n)).sort((a,b)=>freeAt(a,d)-freeAt(b,d))[0];await waitFree(v,d,tok);await zz(shout(v,n,g)+.15,tok)}
 async function talkSeq(ns,text,g,tok,mid){let w='master';const D=6;if(crew()&&freeAt('sa',D)<freeAt('master',D)-1)w='sa';const l=(await Promise.all(ns.map(n=>vo(n,null,vdir(w))))).filter(Boolean),d=l.reduce((s,b)=>s+b.duration+.04,0);await waitFree(w,d,tok);book(w,nowS(),d);bubble(by(w),text);if(mid)at(.9,()=>mid(w));for(const b of l){fire(by(w),b,g,true);await zz(b.duration+.04,tok)}}
 async function guest(g,tok,first){const s=by(g.k),el=$('s-'+g.k).querySelector('.in'),pc=MODES[mode].pace||1,rd=(a,b)=>a+Math.random()*(b-a),hold=(a,b)=>zz(rd(a,b)*pc,tok),gs=async(n,t)=>{const b=VO[g.v+'/'+n];bubble(s,t,'#1d4f7a');if(b)fire(s,b,1.3,true);await zz((b?b.duration:.8)+.25,tok)};
   try{for(let c=0;;c++){const[o,gv,gt]=ORD[Math.floor(Math.random()*ORD.length)],it=Math.random()<.35?1:0,sz=[0,0,1,1,2][Math.floor(Math.random()*5)],rc=Math.random()<.65?(Math.random()<.6?1:0):null,st={o,m:[it,sz],left:1,soup:1,nori:3,cha:9,hor:1,ex:[]};let rl=1;const show=()=>setBowl(g.k,st);
     if(c||first!=='eat'){
-      if(c){fire(by('door'));el.style.opacity=1;walk(g.k,1);await zz(.7,tok);await talk('sb','s_next',1.05,tok);await zz(1.4,tok)}else await zz(4,tok);
-      await talk('sb','s_q'+g.n,1.05,tok);await gs(gv,gt);
+      if(c){fire(by('door'));el.style.opacity=1;walk(g.k,1);await zz(.7,tok);await talk('sb','s_next',1.05,tok);await zz(1.4,tok)}else if(first==='with'){for(let i=0;i<240&&g.n===3&&!meSaid;i++)await zz(.5,tok);setBowl(g.k,null)}else await zz(4,tok);
+      await talk('sb','s_q'+g.n,1.05,tok);if(first==='with'&&!c)cap(`${g.n}番さん「${gt}」`);await gs(gv,gt);
       if(rc!==null){await talk('sa','r_ask',1.05,tok);await gs(rc?'g_m':'g_w',rc?'まぶしで':'白飯で')}
       await talkSeq(['it_'+'rc'[it]+sz,'rep_'+o.join('')],`${g.n}番さん、${TICKET[0][1][it]}${TICKET[1][1][sz]}、あいよ！`,1.05,tok);if(crew())echo(.05,'s_yo');
       if(rc!==null){if(rc){await hold(2,3.5);fire(by('board'))}await hold(3,5);await talk('sa',rc?'r_m':'r_w',1.05,tok);fire(s,B.bowl[0],.7,true);setRice(g.k,rc,1);await hold(2,3.5);riceBite(g.k);fire(s,B.tap[0],.6,true);rl=.8;setRice(g.k,rc,rl)}
@@ -1035,10 +1035,10 @@ const stopSeq=()=>{seq.forEach(clearTimeout);seq=[];$('ask').hidden=true;$('fix'
 const W=w=>crew()?w:'master',tell2=(w,n,g=1.1)=>shout(W(w),n,g),q=(k,t)=>`${t}（${where(by(k))}）`,later=(t,f)=>seq.push(setTimeout(()=>on&&f(),t*1000));
 function openAsk(k){stage=k;drawAsk();$('ask').hidden=false;$('ask').scrollIntoView({block:'nearest',behavior:'smooth'})}
 let wait=false;$('orderb').onclick=async()=>{if(seq.length||wait)return;if(!on){wait=true;await enter();wait=false;if(!on)return}loadCalls();orderVoice(pref);clearBowl();seq=[0];openAsk(0);cap(q('vend','券売機で食券を選んでください'))};
-$('askno').onclick=()=>{stopSeq();cap('またあとで、たのんでください。')};
+$('askno').onclick=()=>{stopSeq();meSaid=1;cap('またあとで、たのんでください。')};
 $('askok').onclick=()=>{const k=stage;stopSeq();if(!on)return;seq=[0];const vp=orderVoice(pref),tk=seq,next=()=>{if(!menu[2]){cook(null);return}later(.2,()=>{tell2('sa','s_tic');cap(q(W('sa'),'「食券、いただきます！」'))});later(2.2,()=>{tell2('sa','r_ask');cap(q(W('sa'),'「白飯か、まぶし、どっちですか？」'))});later(2.9,()=>openAsk(2))};
-  if(k===0){fire(by('vend'),0,1.15);cap(q('vend','食券を買いました'));later(2+Math.min(3,Math.max(0,freeAt(W('sb'),4)-nowS()-2)),()=>{if(crew())shout('sb','s_ask',1.1);else{fire(by('master'),B.ask[0],1.15,true);bubble(by('master'),'お好みは？')}cap(crew()?q('sb','「お好み、ありますか？」'):q('master','「お好みは？」'))});later(2.5,()=>openAsk(1));return}
-  vp.then(r=>{if(!on||seq!==tk)return;const b=r[4];if(b)mine('mouth',b,1.15);cap(`あなた「${myCall([...pref])}」`);later((b?b.duration:1)+.5,next)})};
+  if(k===0){fire(by('vend'),0,1.15);cap(q('vend','食券を買いました'));const m=MODES[mode],w1=m.seat?.includes('gl')?3.5:0;if(m.seat){gen++;resetSeats();meSaid=0;const t=gen;loadCalls().then(()=>{for(const g of GUEST)if(m.seat.includes(g.k)&&t===gen&&on)guest(g,t,'with')})}later(w1+2+Math.min(3,Math.max(0,freeAt(W('sb'),4)-nowS()-2)),()=>{if(crew())shout('sb','s_ask',1.1);else{fire(by('master'),B.ask[0],1.15,true);bubble(by('master'),'お好みは？')}cap(crew()?q('sb','「お好み、ありますか？」'):q('master','「お好みは？」'))});later(w1+2.5,()=>openAsk(1));return}
+  vp.then(r=>{if(!on||seq!==tk)return;const b=r[4];if(b)mine('mouth',b,.75);cap(`あなた「${myCall([...pref])}」`);const d=b?b.duration:1;later(d+.1,()=>meSaid=1);later(d+(MODES[mode].seat?.includes('gr')?4.8:.5),next)})};
 //
 const AJI={nin:['刻みにんにくをひとさじ。ぐっとパンチが出ました'],sho:['おろし生姜を少し。後味がすっきりします'],tou:['豆板醤をひとさじ。辛みとコクが入りました'],su:['お酢をひと回し。最後まで軽く食べられます']};let ajiDo=null;
 $('aji').onclick=e=>{const b=e.target.closest('button');if(b&&ajiDo)ajiDo(b.dataset.x)};
