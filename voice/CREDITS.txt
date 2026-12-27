@@ -5,7 +5,7 @@ a・b・c・d・f・g・hb と ja・jb・jc・jd・jf、ko・kf・kc・kg・ka�
   c/  VOICEVOX:白上虎太郎
   d/  VOICEVOX:雀松朱司
   f/  VOICEVOX:麒ヶ島宗麟
-  g/  VOICEVOX:九州そら
+  g/  VOICEVOX:雀松朱司
   hb/  VOICEVOX:†聖騎士 紅桜†
 
   (二郎系の店)

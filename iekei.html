@@ -91,7 +91,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=fil
   <div><h3>一人のご飯がさびしいとき</h3><p>「家系の活気」で、一杯たのんでください。食券を買うとお好みを聞かれ、ライスは白飯かまぶしを選べます。</p></div>
   <div><h3>イヤホンの定位を試したいとき</h3><p>目を閉じて、湯切りが左前、扉が右うしろに聞こえるかを確かめてください。</p></div>
 </div></div>
-<div class="band"><div class="in" style="font-size:14px"><p style="margin:0">店主と店員の声：VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:白上虎太郎、VOICEVOX:九州そら、VOICEVOX:†聖騎士 紅桜†<br>お客さんの声：VOICEVOX:雀松朱司、VOICEVOX:麒ヶ島宗麟<br>あなたのコールの声：VOICEVOX:剣崎雌雄<br>ラジオの曲：しゃろう<br>食べる音：diggy、marcjunker、scottc6115（Freesound、CC0）<br>立体音響：ExoSpace（ROOM、Pro 14 v2、AIR 9）　© 麺屋おあしす (Menya Oasis)<br>入れた曲や録音は、このブラウザの中だけに保存され、送信されません。</p></div></div>
+<div class="band"><div class="in" style="font-size:14px"><p style="margin:0">店主と店員の声：VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:白上虎太郎、VOICEVOX:雀松朱司、VOICEVOX:†聖騎士 紅桜†<br>お客さんの声：VOICEVOX:雀松朱司、VOICEVOX:麒ヶ島宗麟<br>あなたのコールの声：VOICEVOX:剣崎雌雄<br>ラジオの曲：しゃろう<br>食べる音：diggy、marcjunker、scottc6115（Freesound、CC0）<br>立体音響：ExoSpace（ROOM、Pro 14 v2、AIR 9）　© 麺屋おあしす (Menya Oasis)<br>入れた曲や録音は、このブラウザの中だけに保存され、送信されません。</p></div></div>
 <button id="dark" hidden>画面をタップすると戻ります</button>
 <script>
 /*SYNTH*/
@@ -931,7 +931,7 @@ function setLoop(s,v){if(s.k==='radio')return;if(v<=0){const k=s.src;if(k){s.lg.
   if(v>0&&!s.src){const b=custom[s.k]?.buf||B[s.k][0];s.src=ctx.createBufferSource();s.srcBuf=b;s.src.buffer=b;s.src.loop=true;s.lg=ctx.createGain();s.lg.gain.value=0;
     s.src.connect(s.lg);s.lg.connect(s.bus);s.src.start()}
   if(s.src)s.lg.gain.setTargetAtTime(v,ctx.currentTime,.4)}
-/* 掛け声: 店員は、選ばなかった方の店主の声と白上虎太郎。左の店員は九州そら、右の店員は†聖騎士 紅桜†で、1番さんと3番さんを受け持つ */
+/* 掛け声: 店員は、選ばなかった方の店主の声と白上虎太郎。左の店員は雀松朱司、右の店員は†聖騎士 紅桜†で、1番さんと3番さんを受け持つ */
 const CT={s_next:'お次の方、こちらへどうぞ！',s_hot:'熱いので、気をつけてください！',s_q1:'1番さん、お好みは？',s_q3:'3番さん、お好みは？',s_s1:'1番さん、お待たせしました！',s_s3:'3番さん、お待たせしました！',s_dai:'味、大丈夫ですか？',s_ask:'お好み、ありますか？',s_tic:'食券、いただきます！',r_ask:'白飯か、まぶし、どっちですか？',r_w1:'白飯、一丁！',r_m1:'まぶし、一丁！',r_w:'はい、白飯です！お先にどうぞ！',r_m:'はい、まぶしです！お先にどうぞ！',s_ari1:'ありがとうございます！',s_ari2:'ありがとうございます！',s_ira:'いらっしゃいませ！',s_yo:'はいよー！',s_sage:'前、下げます！',s_n1:'1番さん、行きます！',s_n2:'2番さん、行きます！',s_n3:'3番さん、行きます！',s_mat:'少々お待ちください！',s_men:'麺、上がります！',mata:'ありがとうございます！またお願いします！',aji:'味濃い薄いあったら、言ってください！',omc:'はい、お待たせしました！',koku:'はいよ、タレ足しますね！',usu:'はいよ、スープで割りますね！',ira1:'いらっしゃいませ！'};
 const vdir=w=>w==='sc'?'g':w==='sd'?'hb':w==='sb'?'c':w==='sa'?(voice==='a'?'b':'a'):voice,line=(w,n)=>VO[vdir(w)+'/'+n];
 const GV=['g_o222','g_o111','g_o211','g_o122','g_o221','g_m','g_w','g_ita','g_got'];
