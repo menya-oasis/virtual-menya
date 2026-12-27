@@ -32,7 +32,7 @@
 ### 味噌
 
 - 雪の夜の、味噌ラーメンの店です。味噌か特製味噌、白飯の食券を選びます。
-- 店主が中華鍋で、油、ニンニクとひき肉、野菜、味噌、スープの順に、1分ほどかけて炒めます。
+- 店主が中華鍋で、油、ニンニクとひき肉、野菜、味噌、スープの順に、1分ほどかけて炒めます。仕上げは、盛り付け専用の店員が受け持ちます。
 - 白飯は、麺を食べ終わったところで「スープをかける」「どんぶりに入れる」から食べ方を選びます。
 
 ### 共通
@@ -57,7 +57,7 @@
 
 ## クレジット
 
-- 店主・女将・店員の声: VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:白上虎太郎、VOICEVOX:九州そら、VOICEVOX:麒ヶ島宗麟、VOICEVOX:雀松朱司、VOICEVOX:WhiteCUL
+- 店主・女将・店員の声: VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:白上虎太郎、VOICEVOX:九州そら、VOICEVOX:麒ヶ島宗麟、VOICEVOX:雀松朱司、VOICEVOX:WhiteCUL、VOICEVOX:†聖騎士 紅桜†
 - 家系の自分のコール: VOICEVOX:剣崎雌雄
 - お客さんの声とお手本: VOICEVOX:雀松朱司、VOICEVOX:麒ヶ島宗麟、VOICEVOX:ちび式じい、VOICEVOX:玄野武宏、VOICEVOX:白上虎太郎、VOICEVOX:九州そら
 - ラジオの曲: しゃろう
