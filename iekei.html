@@ -936,18 +936,19 @@ const CT={s_next:'お次の方、こちらへどうぞ！',s_hot:'熱いので�
 const vdir=w=>w==='sc'?'g':w==='sd'?'hb':w==='sb'?'c':w==='sa'?(voice==='a'?'b':'a'):voice,line=(w,n)=>VO[vdir(w)+'/'+n];
 const GV=['g_o222','g_o111','g_o211','g_o122','g_o221','g_m','g_w','g_ita','g_got'];
 const loadCalls=()=>Promise.all([...['master','sa','sb','sc','sd'].flatMap(w=>Object.keys(CT).filter(n=>w==='master'||/^[sr]_/.test(n)).map(n=>vo(n,null,vdir(w)))),...['d','f'].flatMap(v=>GV.map(n=>vo(n,null,v)))]);
-/* 同じ人の声が重ならないように、話している時間を予約する */
+/* 声がなるべく重ならないように、店じゅうの話している時間を予約する */
 const iv={},mineIv=[],nowS=()=>performance.now()/1000;
 function book(w,t,d,mine){iv[w]=(iv[w]||[]).filter(x=>x[1]>nowS()-1);const e=[t,t+d];iv[w].push(e);if(mine)mineIv.push([w,e])}
-function freeAt(w,d){let t=nowS()+.02;for(const[s,e]of(iv[w]||[]).slice().sort((a,b)=>a[0]-b[0]))if(t<e+.2&&t+d>s-.2)t=e+.22;return t}
+function freeAt(w,d){let t=nowS()+.02;for(const[s,e]of Object.values(iv).flat().slice().sort((a,b)=>a[0]-b[0]))if(t<e+.2&&t+d>s-.2)t=e+.22;return t}
 function unbook(){for(const[w,e]of mineIv.splice(0)){const a=iv[w]||[],i=a.indexOf(e);if(i>=0&&e[1]>nowS())a.splice(i,1)}}
 function bubble(s,t,col='#b81f15'){const g=document.createElementNS('http://www.w3.org/2000/svg','g'),w=t.length*18+22,x=Math.max(5,Math.min(595-w,s.x-w/2)),y=Math.max(5,s.y-82);g.innerHTML=`<path d="M${s.x-9} ${y+30}h18l-9 14Z" fill="#fff"/><rect x="${x}" y="${y}" width="${w}" height="34" rx="9" fill="#fff"/><text x="${x+w/2}" y="${y+23}" style="font:900 18px 'Zen Kaku Gothic New','Noto Sans CJK JP',sans-serif;text-anchor:middle;fill:${col}">${t}</text>`;$('bubs').append(g);setTimeout(()=>g.remove(),1400+t.length*45)}
 function shout(w,n,g=1){const b=line(w,n);if(!b||!on)return 0;fire(by(w),b,g,true);bubble(by(w),CT[n]);book(w,nowS(),b.duration);return b.duration}
 const tryShout=(w,n,g=1)=>{const b=line(w,n);return b&&freeAt(w,b.duration)-nowS()<.1?shout(w,n,g):0};
 const at=(t,f)=>{if(timers.length>800)timers.splice(0,400);timers.push(setTimeout(()=>on&&f(),t*1000))},crew=()=>!!MODES[mode].call;
-const echo=(t,n='s_ari')=>{at(t,()=>tryShout('sa',n==='s_ari'?'s_ari1':n,.95));at(t+.38,()=>tryShout('sb',n==='s_ari'?'s_ari2':n,.9));at(t+.2,()=>tryShout('sc',n==='s_ari'?'s_ari1':n,.75));at(t+.55,()=>tryShout('sd',n==='s_ari'?'s_ari2':n,.75))};
+const relay=(n1,n2)=>{const l=['sa','sb','sc','sd'].sort(()=>Math.random()-.5),d=tryShout(l[0],n1,.95);if(d)at(d+.25,()=>tryShout(l[1],n2,.85))};
+const echo=(t,n='s_ari')=>at(t,()=>relay(n==='s_ari'?'s_ari1':n,n==='s_ari'?'s_ari2':n));
 const SC={
- ira(){lastSc='enter';at(.8,()=>tryShout('sb','s_ira'));at(1.15,()=>tryShout('sa','s_ira',.95));at(1.4,()=>tryShout('sc','s_ira',.8));at(1.75,()=>tryShout('sd','s_ira',.8));if(!seq.length&&Math.random()<.5)at(1.5,()=>tryShout('master','ira1',1.1));return 2.8},
+ ira(){lastSc='enter';at(.8,()=>relay('s_ira','s_ira'));if(!seq.length&&Math.random()<.5)at(2.9,()=>tryShout('master','ira1',1.1));return 3.4},
  matte(){tryShout('sb','s_mat');return 1.8},
  ticket(){fire(by('vend'));at(2.1,()=>tryShout('sb','s_ari1'));return 3.2},
  men(){tryShout('sa','s_men');at(1.05,()=>tryShout('master','s_yo',1.1));at(1.7,()=>fire(by('yukiri')));return 3.6}};
@@ -956,9 +957,9 @@ let lastSc='';function calls(){const m=MODES[mode];if(!m.call)return;const l=(se
 const GUEST=[{k:'gl',n:1,v:'d'},{k:'gr',n:3,v:'f'}],ORD=[[[2,2,2],'g_o222','固め、濃いめ、多めで'],[[1,1,1],'g_o111','全部ふつうで'],[[2,1,1],'g_o211','麺固めで'],[[1,2,2],'g_o122','濃いめ、多めで'],[[2,2,1],'g_o221','固め、濃いめで']];
 let gen=0,meSaid=1;const GONE={},zz=(s,tok)=>new Promise((ok,ng)=>timers.push(setTimeout(()=>on&&tok===gen?ok():ng(GONE),s*1000)));
 async function waitFree(w,d,tok){for(let i=0;i<9;i++){const t=freeAt(w,d)-nowS();if(t<=.06)return;await zz(t,tok)}}
-async function talk(w,n,g,tok){let v=W(w);if(!line(v,n))return;const d=line(v,n).duration;if(crew()&&freeAt(v,d)-nowS()>4)v=['sc','sd','sa','sb','master'].filter(x=>line(x,n)).sort((a,b)=>freeAt(a,d)-freeAt(b,d))[0];await waitFree(v,d,tok);await zz(shout(v,n,g)+.15,tok)}
-async function talkSeq(ns,text,g,tok,mid,wg){let w='master';const D=6;if(crew()&&(seq.length||freeAt('master',D)-nowS()>.3))w=wg;const l=(await Promise.all(ns.map(n=>vo(n,null,vdir(w))))).filter(Boolean),d=l.reduce((s,b)=>s+b.duration+.04,0);await waitFree(w,d,tok);book(w,nowS(),d);bubble(by(w),text);if(mid)at(.9,()=>mid(w));for(const b of l){fire(by(w),b,g,true);await zz(b.duration+.04,tok)}}
-async function guest(g,tok,first){const s=by(g.k),wg=g.n===1?'sc':'sd',el=$('s-'+g.k).querySelector('.in'),pc=MODES[mode].pace||1,rd=(a,b)=>a+Math.random()*(b-a),hold=(a,b)=>zz(rd(a,b)*pc,tok),gs=async(n,t)=>{const b=VO[g.v+'/'+n];bubble(s,t,'#1d4f7a');if(b)fire(s,b,1.3,true);await zz((b?b.duration:.8)+.25,tok)};
+async function talk(w,n,g,tok){let v=W(w);if(!line(v,n))return;const d=line(v,n).duration;await waitFree(v,d,tok);await zz(shout(v,n,g)+.15,tok)}
+async function talkSeq(ns,text,g,tok,mid,wg){let w='master';const D=6;if(crew()&&(seq.length||(iv.master||[]).some(x=>x[1]>nowS()+.3)))w=wg;const l=(await Promise.all(ns.map(n=>vo(n,null,vdir(w))))).filter(Boolean),d=l.reduce((s,b)=>s+b.duration+.04,0);await waitFree(w,d,tok);book(w,nowS(),d);bubble(by(w),text);if(mid)at(.9,()=>mid(w));for(const b of l){fire(by(w),b,g,true);await zz(b.duration+.04,tok)}}
+async function guest(g,tok,first){const s=by(g.k),wg=g.n===1?'sc':'sd',el=$('s-'+g.k).querySelector('.in'),pc=MODES[mode].pace||1,rd=(a,b)=>a+Math.random()*(b-a),hold=(a,b)=>zz(rd(a,b)*pc,tok),gs=async(n,t)=>{const b=VO[g.v+'/'+n];if(b){await waitFree(g.k,b.duration,tok);book(g.k,nowS(),b.duration)}bubble(s,t,'#1d4f7a');if(b)fire(s,b,1.3,true);await zz((b?b.duration:.8)+.25,tok)};
   try{for(let c=0;;c++){const[o,gv,gt]=ORD[Math.floor(Math.random()*ORD.length)],it=Math.random()<.35?1:0,sz=[0,0,1,1,2][Math.floor(Math.random()*5)],rc=Math.random()<.65?(Math.random()<.6?1:0):null,st={o,m:[it,sz],left:1,soup:1,nori:3,cha:9,hor:1,ex:[]};let rl=1;const show=()=>setBowl(g.k,st);
     if(c||first!=='eat'){
       if(c){fire(by('door'));el.style.opacity=1;walk(g.k,1);await zz(.7,tok);await talk(wg,'s_next',1.05,tok);await zz(1.4,tok)}else if(first==='with'){for(let i=0;i<240&&g.n===3&&!meSaid;i++)await zz(.5,tok);setBowl(g.k,null)}else await zz(4,tok);
@@ -1034,13 +1035,13 @@ function drawAsk(){const G=stage===0?TICKET:OPT,v=stage===0?menu:pref;$('askh').
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r){cook(+b.dataset.r);return}const i=b.dataset.i,j=b.dataset.j;(stage?pref:menu)[i]=+j;try{localStorage.setItem(stage?'menya-pref':'menya-menu',JSON.stringify(stage?pref:menu))}catch{}drawAsk();if(on)orderVoice(pref);$('opts').querySelector(`[data-i="${i}"][data-j="${j}"]`).focus({preventScroll:true})};drawAsk();
 const stopSeq=()=>{seq.forEach(clearTimeout);seq=[];$('ask').hidden=true;$('fix').hidden=true;$('aji').hidden=true;unbook()};let fixDone=null;$('fix').onclick=e=>{const b=e.target.closest('button');if(b&&fixDone)fixDone(+b.dataset.d)};
 /* 注文: 杉田家と同じ順。食券 → お好み → (ライスの食券なら) 白飯かまぶしか → ご飯が先、ラーメンがあと */
-const W=w=>crew()?w:'master',tell2=(w,n,g=1.1)=>shout(W(w),n,g),q=(k,t)=>`${t}（${where(by(k))}）`,later=(t,f)=>seq.push(setTimeout(()=>on&&f(),t*1000));
+const W=w=>crew()?w:'master',tell2=(w,n,g=1.1)=>{const v=W(w),b=line(v,n);if(!b)return;const d=Math.max(0,freeAt(v,b.duration)-nowS()-.05);book(v,nowS()+d,b.duration,1);at(d,()=>shout(v,n,g));return d},q=(k,t)=>`${t}（${where(by(k))}）`,later=(t,f)=>seq.push(setTimeout(()=>on&&f(),t*1000));
 function openAsk(k){stage=k;drawAsk();$('ask').hidden=false;$('ask').scrollIntoView({block:'nearest',behavior:'smooth'})}
 let wait=false;$('orderb').onclick=async()=>{if(seq.length||wait)return;if(!on){wait=true;await enter();wait=false;if(!on)return}loadCalls();orderVoice(pref);clearBowl();seq=[0];openAsk(0);cap(q('vend','券売機で食券を選んでください'))};
 $('askno').onclick=()=>{stopSeq();meSaid=1;cap('またあとで、たのんでください。')};
-$('askok').onclick=()=>{const k=stage;stopSeq();if(!on)return;seq=[0];const vp=orderVoice(pref),tk=seq,next=()=>{if(!menu[2]){cook(null);return}later(.2,()=>{tell2('sa','s_tic');cap(q(W('sa'),'「食券、いただきます！」'))});later(2.2,()=>{tell2('sa','r_ask');cap(q(W('sa'),'「白飯か、まぶし、どっちですか？」'))});later(2.9,()=>openAsk(2))};
-  if(k===0){fire(by('vend'),0,1.15);cap(q('vend','食券を買いました'));const m=MODES[mode],w1=m.seat?.includes('gl')?(m.call?2.3:3.5):0;if(m.seat){gen++;resetSeats();meSaid=0;const t=gen;loadCalls().then(()=>{for(const g of GUEST)if(m.seat.includes(g.k)&&t===gen&&on)guest(g,t,'with')})}later(w1+2+Math.min(3,Math.max(0,freeAt(W('sb'),4)-nowS()-2)),()=>{if(crew())shout('sb','s_ask',1.1);else{fire(by('master'),B.ask[0],1.15,true);bubble(by('master'),'お好みは？')}cap(crew()?q('sb','「お好み、ありますか？」'):q('master','「お好みは？」'))});later(w1+2.5,()=>openAsk(1));return}
-  vp.then(r=>{if(!on||seq!==tk)return;const b=r[4];if(b)mine('mouth',b,.75);cap(`あなた「${myCall([...pref])}」`);const d=b?b.duration:1;later(d+.1,()=>meSaid=1);later(d+(MODES[mode].seat?.includes('gr')?(crew()?1.2:4.8):.5),next)})};
+$('askok').onclick=()=>{const k=stage;stopSeq();if(!on)return;seq=[0];const vp=orderVoice(pref),tk=seq,next=()=>{if(!menu[2]){cook(null);return}later(.2,()=>{tell2('sa','s_tic');cap(q(W('sa'),'「食券、いただきます！」'))});later(2.2,()=>{const d=tell2('sa','r_ask')||0;later(d,()=>cap(q(W('sa'),'「白飯か、まぶし、どっちですか？」')));later(d+.7,()=>openAsk(2))})};
+  if(k===0){fire(by('vend'),0,1.15);cap(q('vend','食券を買いました'));const m=MODES[mode],w1=m.seat?.includes('gl')?(m.call?2.3:3.5):0;if(m.seat){gen++;resetSeats();meSaid=0;const t=gen;loadCalls().then(()=>{for(const g of GUEST)if(m.seat.includes(g.k)&&t===gen&&on)guest(g,t,'with')})}later(w1+2+Math.min(3,Math.max(0,freeAt(W('sb'),4)-nowS()-2)),()=>{let d=0;if(crew())d=tell2('sb','s_ask')||0;else{fire(by('master'),B.ask[0],1.15,true);bubble(by('master'),'お好みは？')}later(d,()=>cap(crew()?q('sb','「お好み、ありますか？」'):q('master','「お好みは？」')));later(d+.5,()=>openAsk(1))});return}
+  vp.then(r=>{if(!on||seq!==tk)return;const b=r[4];const w=b?Math.max(0,freeAt('me',b.duration)-nowS()-.05):0;if(b){book('me',nowS()+w,b.duration,1);at(w,()=>mine('mouth',b,.75))}cap(`あなた「${myCall([...pref])}」`);const d=(b?b.duration:1)+w;later(d+.1,()=>meSaid=1);later(d+(MODES[mode].seat?.includes('gr')?(crew()?1.2:4.8):.5),next)})};
 //
 const AJI={nin:['刻みにんにくをひとさじ。ぐっとパンチが出ました'],sho:['おろし生姜を少し。後味がすっきりします'],tou:['豆板醤をひとさじ。辛みとコクが入りました'],su:['お酢をひと回し。最後まで軽く食べられます']};let ajiDo=null;
 $('aji').onclick=e=>{const b=e.target.closest('button');if(b&&ajiDo)ajiDo(b.dataset.x)};
