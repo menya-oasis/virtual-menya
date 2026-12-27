@@ -91,7 +91,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=fil
   <div><h3>一人のご飯がさびしいとき</h3><p>「家系の活気」で、一杯たのんでください。食券を買うとお好みを聞かれ、ライスは白飯かまぶしを選べます。</p></div>
   <div><h3>イヤホンの定位を試したいとき</h3><p>目を閉じて、湯切りが左前、扉が右うしろに聞こえるかを確かめてください。</p></div>
 </div></div>
-<div class="band"><div class="in" style="font-size:14px"><p style="margin:0">店主と店員の声：VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:白上虎太郎<br>お客さんの声：VOICEVOX:雀松朱司、VOICEVOX:麒ヶ島宗麟<br>あなたのコールの声：VOICEVOX:剣崎雌雄<br>ラジオの曲：しゃろう<br>食べる音：diggy、marcjunker、scottc6115（Freesound、CC0）<br>立体音響：ExoSpace（ROOM、Pro 14 v2、AIR 9）　© 麺屋おあしす (Menya Oasis)<br>入れた曲や録音は、このブラウザの中だけに保存され、送信されません。</p></div></div>
+<div class="band"><div class="in" style="font-size:14px"><p style="margin:0">店主と店員の声：VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:白上虎太郎、VOICEVOX:九州そら、VOICEVOX:WhiteCUL<br>お客さんの声：VOICEVOX:雀松朱司、VOICEVOX:麒ヶ島宗麟<br>あなたのコールの声：VOICEVOX:剣崎雌雄<br>ラジオの曲：しゃろう<br>食べる音：diggy、marcjunker、scottc6115（Freesound、CC0）<br>立体音響：ExoSpace（ROOM、Pro 14 v2、AIR 9）　© 麺屋おあしす (Menya Oasis)<br>入れた曲や録音は、このブラウザの中だけに保存され、送信されません。</p></div></div>
 <button id="dark" hidden>画面をタップすると戻ります</button>
 <script>
 /*SYNTH*/
@@ -836,7 +836,9 @@ const SRC=[
  {k:'yukiri',n:'湯切り',x:72,y:196,g:.85,a:'<path d="M20 12L64 46" stroke="#000" opacity=".25" stroke-width="12" stroke-linecap="round" transform="translate(4 7)"/><path d="M22 10L62 40" stroke="#8a4b22" stroke-width="11" stroke-linecap="round"/><path d="M14 6L30 17" stroke="#93a5a7" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="7" rx="38" ry="27" fill="#000" opacity=".25"/><ellipse cx="-4" rx="38" ry="27" fill="#d3dddd"/><ellipse cx="-4" rx="33" ry="22" fill="#94a5a7"/><path d="M-33-8H25M-36 2H28M-31 12H22M-22-18V18M-10-22V22M3-22V22M15-17V17" stroke="#c9d5d6" stroke-width="1.6"/><path d="M-27-3q8-9 16 0t16 0 14 0M-25 6q8-9 16 0t16 0 12 0M-18 13q7-7 14 0t14 0M-18-11q7-7 14 0t14 0" stroke="#b9791f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M-27-3q8-9 16 0t16 0 14 0M-25 6q8-9 16 0t16 0 12 0M-18 13q7-7 14 0t14 0M-18-11q7-7 14 0t14 0" stroke="#f7d983" stroke-width="4.4" fill="none" stroke-linecap="round"/>'},
  {k:'master',n:'店主',x:318,y:178,g:.9,a:head('#d9a47c','#fff','<path d="M-24-3Q0-15 24-3L23 7Q0-5-23 7Z" fill="#fff"/><path d="M22-1l15-9M23 2l16 3" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M-5-7l10 1" stroke="#d2342a" stroke-width="7"/>')},
  {k:'sa',n:'店員',x:404,y:92,g:.9,a:head('#c99069','#fff','<path d="M-24-4Q0-15 24-4L23 5Q0-6-23 5Z" fill="#1c1512"/><path d="M22-2l14-8M22 1l15 3" stroke="#1c1512" stroke-width="6" stroke-linecap="round"/>')},
- {k:'board',n:'包丁',x:468,y:200,g:.7,a:'<rect x="-56" y="-26" width="118" height="68" rx="6" fill="#000" opacity=".25"/><rect x="-60" y="-34" width="118" height="68" rx="6" fill="#d9a866"/><path d="M-54-20H50M-54-4H50M-54 14H50" stroke="#b98444" stroke-width="2"/><path d="M-46 4H8" stroke="#6fb052" stroke-width="13" stroke-linecap="round"/><path d="M-46 4H-20" stroke="#f0f7dc" stroke-width="13" stroke-linecap="round"/><path d="M12-26H26V22Q14 18 12-26Z" fill="#e8eff0" stroke="#87999b" stroke-width="2"/><rect x="13" y="-52" width="12" height="28" rx="4" fill="#3b2418"/>'},
+ {k:'sc',n:'左の店員',x:208,y:196,g:.9,a:head('#4a3026','#fff','<path d="M-23 4Q-24-23 0-24T23 4Q14-6 0-6T-23 4Z" fill="#4a3026"/><path d="M-24-4Q0-15 24-4L23 5Q0-6-23 5Z" fill="#ffc62e"/><circle cx="0" cy="-25" r="7" fill="#4a3026"/>')},
+ {k:'sd',n:'右の店員',x:546,y:190,g:.9,a:head('#8a5a3a','#fff','<path d="M-24-4Q0-15 24-4L23 5Q0-6-23 5Z" fill="#2f8f6f"/><path d="M-20 10Q-29 24-18 32M20 10Q29 24 18 32" stroke="#8a5a3a" stroke-width="8" fill="none" stroke-linecap="round"/>')},
+ {k:'board',n:'包丁',x:438,y:200,g:.7,a:'<rect x="-56" y="-26" width="118" height="68" rx="6" fill="#000" opacity=".25"/><rect x="-60" y="-34" width="118" height="68" rx="6" fill="#d9a866"/><path d="M-54-20H50M-54-4H50M-54 14H50" stroke="#b98444" stroke-width="2"/><path d="M-46 4H8" stroke="#6fb052" stroke-width="13" stroke-linecap="round"/><path d="M-46 4H-20" stroke="#f0f7dc" stroke-width="13" stroke-linecap="round"/><path d="M12-26H26V22Q14 18 12-26Z" fill="#e8eff0" stroke="#87999b" stroke-width="2"/><rect x="13" y="-52" width="12" height="28" rx="4" fill="#3b2418"/>'},
  {k:'radio',n:'ラジオ',x:532,y:78,loop:1,g:.85,a:'<rect x="-42" y="-22" width="92" height="56" rx="8" fill="#000" opacity=".25"/><rect x="-46" y="-28" width="92" height="56" rx="8" fill="#b5342a"/><circle cx="-20" r="19" fill="#3a1512"/><circle cx="-20" r="12" fill="#7a2a22"/><rect x="8" y="-17" width="30" height="12" rx="2" fill="#ffe6a6"/><path d="M24-17V-5" stroke="#d2342a" stroke-width="2"/><circle cx="16" cy="11" r="6" fill="#f3e3d5"/><circle cx="33" cy="11" r="6" fill="#f3e3d5"/><path d="M38-28L58-56" stroke="#c7d3d4" stroke-width="4" stroke-linecap="round"/>'},
  {k:'gl',n:'1番さん',x:104,y:418,g:.6,a:head('#2b211d','#3f73b5')},
  {k:'gr',n:'3番さん',x:498,y:418,g:.55,a:head('#5b3a26','#e08b2c','<path d="M-24-4a24 24 0 0 1 48 0l4-14H-28Z" fill="#8a2f66"/>')},
@@ -863,7 +865,7 @@ const MODES={'家系の活気':{call:[3,7.5],seat:['gl','gr'],pace:1,stir:[5,11]
  '仕込み中':{stir:[5,12],fan:.4,pot:.9,yukiri:0,master:0,board:[5,11],radio:0,gl:0,gr:0,vend:0,door:0,rain:0,t:'開店前です。寸胴をまぜる音と、包丁の音だけが続きます。'}};
 const vols=Object.fromEntries(SRC.map(s=>[s.k,100])),custom={};
 /* 店の寸法: 絵の100 = 1m。幅6m 奥行6.6m 高さ2.5m */
-const DIM=[6,6.6,2.5],LIS=[3,2.42,1.2],HT={fan:2.1,sa:1.6,sb:1.6,pot:.95,yukiri:1.05,master:1.6,board:.95,radio:1.9,gl:1.1,gr:1.1,vend:1.1,rain:1.3,door:1.2},EXG=.82,MIX=Math.pow(10,-3/20);
+const DIM=[6,6.6,2.5],LIS=[3,2.42,1.2],HT={fan:2.1,sa:1.6,sb:1.6,sc:1.55,sd:1.55,pot:.95,yukiri:1.05,master:1.6,board:.95,radio:1.9,gl:1.1,gr:1.1,vend:1.1,rain:1.3,door:1.2},EXG=.82,MIX=Math.pow(10,-3/20);
 let engine='exo',exoOn=false,busX,busB,tailIn;
 const exoP=o=>ExoRoom.rmParams({room_width:DIM[0],room_front:DIM[1]-LIS[1],room_back:LIS[1],room_height:DIM[2],room_offset_m:0,room_listener_z:LIS[2],room_order:o,room_dir:.6,room_material:'standard',room_ceiling_abs:.45,room_mid_abs:.2});
 function exoIR(pos,o){const fs=ctx.sampleRate,N=o?4096:2048,v=LIS.map((q,i)=>q-pos[i]),d=Math.hypot(...v),h=ExoRoom.rmImagePart(exoP(o),fs,N,DIM,LIS,[[pos,v.map(q=>q/d)]]),hd=h.hDir[0],hh=h.h[0],g=EXG/Math.max(d,.5)*(FX[engine]?Math.sqrt(1+.25*d*d):1),n=hh[0].length,b=ctx.createBuffer(2,n,fs);for(let e=0;e<2;e++){const c=b.getChannelData(e);for(let i=0;i<n;i++)c[i]=(hd[e][i]+MIX*(hh[e][i]-hd[e][i]))*g}return b}
@@ -929,11 +931,11 @@ function setLoop(s,v){if(s.k==='radio')return;if(v<=0){const k=s.src;if(k){s.lg.
   if(v>0&&!s.src){const b=custom[s.k]?.buf||B[s.k][0];s.src=ctx.createBufferSource();s.srcBuf=b;s.src.buffer=b;s.src.loop=true;s.lg=ctx.createGain();s.lg.gain.value=0;
     s.src.connect(s.lg);s.lg.connect(s.bus);s.src.start()}
   if(s.src)s.lg.gain.setTargetAtTime(v,ctx.currentTime,.4)}
-/* 掛け声: 店員は、選ばなかった方の店主の声と白上虎太郎 */
+/* 掛け声: 店員は、選ばなかった方の店主の声と白上虎太郎。左右の店員は九州そらとWhiteCULで、1番さんと3番さんを受け持つ */
 const CT={s_next:'お次の方、こちらへどうぞ！',s_hot:'熱いので、気をつけてください！',s_q1:'1番さん、お好みは？',s_q3:'3番さん、お好みは？',s_s1:'1番さん、お待たせしました！',s_s3:'3番さん、お待たせしました！',s_dai:'味、大丈夫ですか？',s_ask:'お好み、ありますか？',s_tic:'食券、いただきます！',r_ask:'白飯か、まぶし、どっちですか？',r_w1:'白飯、一丁！',r_m1:'まぶし、一丁！',r_w:'はい、白飯です！お先にどうぞ！',r_m:'はい、まぶしです！お先にどうぞ！',s_ari1:'ありがとうございます！',s_ari2:'ありがとうございます！',s_ira:'いらっしゃいませ！',s_yo:'はいよー！',s_sage:'前、下げます！',s_n1:'1番さん、行きます！',s_n2:'2番さん、行きます！',s_n3:'3番さん、行きます！',s_mat:'少々お待ちください！',s_men:'麺、上がります！',mata:'ありがとうございます！またお願いします！',aji:'味濃い薄いあったら、言ってください！',omc:'はい、お待たせしました！',koku:'はいよ、タレ足しますね！',usu:'はいよ、スープで割りますね！',ira1:'いらっしゃいませ！'};
-const vdir=w=>w==='sb'?'c':w==='sa'?(voice==='a'?'b':'a'):voice,line=(w,n)=>VO[vdir(w)+'/'+n];
+const vdir=w=>w==='sc'?'g':w==='sd'?'h':w==='sb'?'c':w==='sa'?(voice==='a'?'b':'a'):voice,line=(w,n)=>VO[vdir(w)+'/'+n];
 const GV=['g_o222','g_o111','g_o211','g_o122','g_o221','g_m','g_w','g_ita','g_got'];
-const loadCalls=()=>Promise.all([...['master','sa','sb'].flatMap(w=>Object.keys(CT).filter(n=>w==='master'||/^[sr]_/.test(n)).map(n=>vo(n,null,vdir(w)))),...['d','f'].flatMap(v=>GV.map(n=>vo(n,null,v)))]);
+const loadCalls=()=>Promise.all([...['master','sa','sb','sc','sd'].flatMap(w=>Object.keys(CT).filter(n=>w==='master'||/^[sr]_/.test(n)).map(n=>vo(n,null,vdir(w)))),...['d','f'].flatMap(v=>GV.map(n=>vo(n,null,v)))]);
 /* 同じ人の声が重ならないように、話している時間を予約する */
 const iv={},mineIv=[],nowS=()=>performance.now()/1000;
 function book(w,t,d,mine){iv[w]=(iv[w]||[]).filter(x=>x[1]>nowS()-1);const e=[t,t+d];iv[w].push(e);if(mine)mineIv.push([w,e])}
@@ -943,9 +945,9 @@ function bubble(s,t,col='#b81f15'){const g=document.createElementNS('http://www.
 function shout(w,n,g=1){const b=line(w,n);if(!b||!on)return 0;fire(by(w),b,g,true);bubble(by(w),CT[n]);book(w,nowS(),b.duration);return b.duration}
 const tryShout=(w,n,g=1)=>{const b=line(w,n);return b&&freeAt(w,b.duration)-nowS()<.1?shout(w,n,g):0};
 const at=(t,f)=>{if(timers.length>800)timers.splice(0,400);timers.push(setTimeout(()=>on&&f(),t*1000))},crew=()=>!!MODES[mode].call;
-const echo=(t,n='s_ari')=>{at(t,()=>tryShout('sa',n==='s_ari'?'s_ari1':n,.95));at(t+.38,()=>tryShout('sb',n==='s_ari'?'s_ari2':n,.9))};
+const echo=(t,n='s_ari')=>{at(t,()=>tryShout('sa',n==='s_ari'?'s_ari1':n,.95));at(t+.38,()=>tryShout('sb',n==='s_ari'?'s_ari2':n,.9));at(t+.2,()=>tryShout('sc',n==='s_ari'?'s_ari1':n,.75));at(t+.55,()=>tryShout('sd',n==='s_ari'?'s_ari2':n,.75))};
 const SC={
- ira(){lastSc='enter';at(.8,()=>tryShout('sb','s_ira'));at(1.15,()=>tryShout('sa','s_ira',.95));if(!seq.length&&Math.random()<.5)at(1.5,()=>tryShout('master','ira1',1.1));return 2.8},
+ ira(){lastSc='enter';at(.8,()=>tryShout('sb','s_ira'));at(1.15,()=>tryShout('sa','s_ira',.95));at(1.4,()=>tryShout('sc','s_ira',.8));at(1.75,()=>tryShout('sd','s_ira',.8));if(!seq.length&&Math.random()<.5)at(1.5,()=>tryShout('master','ira1',1.1));return 2.8},
  matte(){tryShout('sb','s_mat');return 1.8},
  ticket(){fire(by('vend'));at(2.1,()=>tryShout('sb','s_ari1'));return 3.2},
  men(){tryShout('sa','s_men');at(1.05,()=>tryShout('master','s_yo',1.1));at(1.7,()=>fire(by('yukiri')));return 3.6}};
@@ -954,22 +956,22 @@ let lastSc='';function calls(){const m=MODES[mode];if(!m.call)return;const l=(se
 const GUEST=[{k:'gl',n:1,v:'d'},{k:'gr',n:3,v:'f'}],ORD=[[[2,2,2],'g_o222','固め、濃いめ、多めで'],[[1,1,1],'g_o111','全部ふつうで'],[[2,1,1],'g_o211','麺固めで'],[[1,2,2],'g_o122','濃いめ、多めで'],[[2,2,1],'g_o221','固め、濃いめで']];
 let gen=0,meSaid=1;const GONE={},zz=(s,tok)=>new Promise((ok,ng)=>timers.push(setTimeout(()=>on&&tok===gen?ok():ng(GONE),s*1000)));
 async function waitFree(w,d,tok){for(let i=0;i<9;i++){const t=freeAt(w,d)-nowS();if(t<=.06)return;await zz(t,tok)}}
-async function talk(w,n,g,tok){let v=W(w);if(!line(v,n))return;const d=line(v,n).duration;if(crew()&&freeAt(v,d)-nowS()>4)v=['sa','sb','master'].filter(x=>line(x,n)).sort((a,b)=>freeAt(a,d)-freeAt(b,d))[0];await waitFree(v,d,tok);await zz(shout(v,n,g)+.15,tok)}
-async function talkSeq(ns,text,g,tok,mid){let w='master';const D=6;if(crew()&&freeAt('sa',D)<freeAt('master',D)-1)w='sa';const l=(await Promise.all(ns.map(n=>vo(n,null,vdir(w))))).filter(Boolean),d=l.reduce((s,b)=>s+b.duration+.04,0);await waitFree(w,d,tok);book(w,nowS(),d);bubble(by(w),text);if(mid)at(.9,()=>mid(w));for(const b of l){fire(by(w),b,g,true);await zz(b.duration+.04,tok)}}
-async function guest(g,tok,first){const s=by(g.k),el=$('s-'+g.k).querySelector('.in'),pc=MODES[mode].pace||1,rd=(a,b)=>a+Math.random()*(b-a),hold=(a,b)=>zz(rd(a,b)*pc,tok),gs=async(n,t)=>{const b=VO[g.v+'/'+n];bubble(s,t,'#1d4f7a');if(b)fire(s,b,1.3,true);await zz((b?b.duration:.8)+.25,tok)};
+async function talk(w,n,g,tok){let v=W(w);if(!line(v,n))return;const d=line(v,n).duration;if(crew()&&freeAt(v,d)-nowS()>4)v=['sc','sd','sa','sb','master'].filter(x=>line(x,n)).sort((a,b)=>freeAt(a,d)-freeAt(b,d))[0];await waitFree(v,d,tok);await zz(shout(v,n,g)+.15,tok)}
+async function talkSeq(ns,text,g,tok,mid,wg){let w='master';const D=6;if(crew()&&(seq.length||freeAt('master',D)-nowS()>.3))w=wg;const l=(await Promise.all(ns.map(n=>vo(n,null,vdir(w))))).filter(Boolean),d=l.reduce((s,b)=>s+b.duration+.04,0);await waitFree(w,d,tok);book(w,nowS(),d);bubble(by(w),text);if(mid)at(.9,()=>mid(w));for(const b of l){fire(by(w),b,g,true);await zz(b.duration+.04,tok)}}
+async function guest(g,tok,first){const s=by(g.k),wg=g.n===1?'sc':'sd',el=$('s-'+g.k).querySelector('.in'),pc=MODES[mode].pace||1,rd=(a,b)=>a+Math.random()*(b-a),hold=(a,b)=>zz(rd(a,b)*pc,tok),gs=async(n,t)=>{const b=VO[g.v+'/'+n];bubble(s,t,'#1d4f7a');if(b)fire(s,b,1.3,true);await zz((b?b.duration:.8)+.25,tok)};
   try{for(let c=0;;c++){const[o,gv,gt]=ORD[Math.floor(Math.random()*ORD.length)],it=Math.random()<.35?1:0,sz=[0,0,1,1,2][Math.floor(Math.random()*5)],rc=Math.random()<.65?(Math.random()<.6?1:0):null,st={o,m:[it,sz],left:1,soup:1,nori:3,cha:9,hor:1,ex:[]};let rl=1;const show=()=>setBowl(g.k,st);
     if(c||first!=='eat'){
-      if(c){fire(by('door'));el.style.opacity=1;walk(g.k,1);await zz(.7,tok);await talk('sb','s_next',1.05,tok);await zz(1.4,tok)}else if(first==='with'){for(let i=0;i<240&&g.n===3&&!meSaid;i++)await zz(.5,tok);setBowl(g.k,null)}else await zz(4,tok);
-      await talk('sb','s_q'+g.n,1.05,tok);if(first==='with'&&!c)cap(`${g.n}番さん「${gt}」`);await gs(gv,gt);
-      if(rc!==null){await talk('sa','r_ask',1.05,tok);await gs(rc?'g_m':'g_w',rc?'まぶしで':'白飯で')}
-      await talkSeq(['it_'+'rc'[it]+sz,'rep_'+o.join('')],`${g.n}番さん、${TICKET[0][1][it]}${TICKET[1][1][sz]}、あいよ！`,1.05,tok);if(crew())echo(.05,'s_yo');
-      if(rc!==null){if(rc){await hold(2,3.5);fire(by('board'))}await hold(3,5);await talk('sa',rc?'r_m':'r_w',1.05,tok);fire(s,B.bowl[0],.7,true);setRice(g.k,rc,1);await hold(2,3.5);riceBite(g.k);fire(s,B.tap[0],.6,true);rl=.8;setRice(g.k,rc,rl)}
-      await hold(5,9);fire(by('yukiri'));await hold(3,4.5);
-      await talkSeq(['s_s'+g.n,'it_'+'rc'[it]+sz,'or_'+o.join('')],`${g.n}番さん、お待たせしました！`,1.1,tok,w=>{reach(w,g.k);fire(s,B.bowl[0],1.2,true);show()});
-      await talk('sa','s_hot',1,tok);await gs('g_ita','いただきます')
+      if(c){fire(by('door'));el.style.opacity=1;walk(g.k,1);await zz(.7,tok);await talk(wg,'s_next',1.05,tok);await zz(1.4,tok)}else if(first==='with'){for(let i=0;i<240&&g.n===3&&!meSaid;i++)await zz(.5,tok);setBowl(g.k,null)}else await zz(4,tok);
+      await talk(wg,'s_q'+g.n,1.05,tok);if(first==='with'&&!c)cap(`${g.n}番さん「${gt}」`);await gs(gv,gt);
+      if(rc!==null){await talk(wg,'r_ask',1.05,tok);await gs(rc?'g_m':'g_w',rc?'まぶしで':'白飯で')}
+      await talkSeq(['it_'+'rc'[it]+sz,'rep_'+o.join('')],`${g.n}番さん、${TICKET[0][1][it]}${TICKET[1][1][sz]}、あいよ！`,1.05,tok,null,wg);if(crew())echo(.05,'s_yo');
+      if(rc!==null){if(rc){await hold(2,3.5);fire(by('board'))}await hold(3,5);await talk(wg,rc?'r_m':'r_w',1.05,tok);fire(s,B.bowl[0],.7,true);setRice(g.k,rc,1);await hold(2,3.5);riceBite(g.k);fire(s,B.tap[0],.6,true);rl=.8;setRice(g.k,rc,rl)}
+      await hold(first==='with'&&!c?(g.n===1?13:27):7,first==='with'&&!c?(g.n===1?16:31):12);fire(by('yukiri'));await hold(3,4.5);
+      await talkSeq(['s_s'+g.n,'it_'+'rc'[it]+sz,'or_'+o.join('')],`${g.n}番さん、お待たせしました！`,1.1,tok,w=>{reach(w,g.k);fire(s,B.bowl[0],1.2,true);show()},wg);
+      await talk(wg,'s_hot',1,tok);await gs('g_ita','いただきます')
     }else{st.left=.7;st.nori=2;show();if(rc!==null){rl=.6;setRice(g.k,rc,rl)}await zz(1.5,tok)}
     const N=6+sz*2,step1=1/N;for(let i=0;st.left>.05;i++){await hold(2.6,5.4);const b=B[g.k][Math.floor(Math.random()*5)],n=fire(s,b),d=n?n.buffer.duration:1;slurp(g.k,d);await zz(d*.8,tok);st.left=Math.max(0,st.left-step1);st.soup=Math.max(.55,st.soup-.04);if(i%2)st.nori=Math.max(0,st.nori-1);if(i===2)st.hor=0;if(i%3===1)st.cha=Math.max(0,(st.cha>5?(it?5:1):st.cha)-1);show();
-      if(i===1&&Math.random()<.6){await hold(1,2);await talk('sb','s_dai',.95,tok);nod(g.k)}
+      if(i===1&&Math.random()<.6){await hold(1,2);await talk(wg,'s_dai',.95,tok);nod(g.k)}
       if(i===2){await hold(1,2);st.ex=[Math.random()<.5?'nin':'tou'];fire(s,B.tap[1],.5,true);nod(g.k);show()}
       if(rc!==null&&rl>.1&&i%2===0){await hold(1.2,2.4);riceBite(g.k);fire(s,B.tap[Math.floor(Math.random()*2)],.5,true);rl=Math.max(0,rl-.22);setRice(g.k,rc,rl)}}
     await hold(1.5,3);sip(g.k);fire(s,B.gulp[0],.7,true);await zz(1.6,tok);Object.assign(st,{left:0,soup:.12,nori:0,cha:0,hor:0,ex:[]});show();await zz(1.6,tok);
@@ -980,7 +982,7 @@ async function guest(g,tok,first){const s=by(g.k),el=$('s-'+g.k).querySelector('
 const kon=(g=2.5)=>fire(by('pot'),B.kon[Math.floor(Math.random()*B.kon.length)],g*(.85+Math.random()*.25),true);
 function stir(){const m=MODES[mode].stir;if(!m)return;if(by('pot').lv>0)kon();at(m[0]+Math.random()*(m[1]-m[0]),stir)}
 function sched(){timers.forEach(clearTimeout);timers=[];const m=MODES[mode];gen++;resetSeats();for(const s of SRC){if(s.k==='radio'){if(B.radio)radioSet();continue}if(s.loop){s.lv=on?m[s.k]:0;setLoop(s,s.lv);continue}const r=m[s.k];if(!r||!on)continue;const next=f=>timers.push(setTimeout(()=>{if(!on)return;if(s.k==='master')tryShout('master','ira1');else fire(s);next()},(r[0]+Math.random()*(r[1]-r[0]))*(f?.35:1)*1000));next(true)}
-  const c=!!m.call;for(const[k,v]of[['sa',c],['sb',c],['gl',m.seat?.includes('gl')],['gr',m.seat?.includes('gr')]])$('s-'+k).style.opacity=v?1:.3;$('bubs').innerHTML='';if(on&&m.seat)loadCalls().then(()=>{const tok=gen;for(const g of GUEST)if(m.seat.includes(g.k)&&on&&MODES[mode]===m)guest(g,tok,g.k==='gl'||m.seat.length<2?'eat':'order')});if(on&&m.stir)at(Math.min(4,m.stir[0]*.5),stir);if(on&&c){loadCalls();at(m.call[0]+3,calls)}}
+  const c=!!m.call;for(const[k,v]of[['sa',c],['sb',c],['sc',c],['sd',c],['gl',m.seat?.includes('gl')],['gr',m.seat?.includes('gr')]])$('s-'+k).style.opacity=v?1:.3;$('bubs').innerHTML='';if(on&&m.seat)loadCalls().then(()=>{const tok=gen;for(const g of GUEST)if(m.seat.includes(g.k)&&on&&MODES[mode]===m)guest(g,tok,g.k==='gl'||m.seat.length<2?'eat':'order')});if(on&&m.stir)at(Math.min(4,m.stir[0]*.5),stir);if(on&&c){loadCalls();at(m.call[0]+3,calls)}}
 const cap=t=>$('cap').textContent=t;
 const setVol=(t=.3)=>master&&master.gain.setTargetAtTime(on?Math.pow($('vol').value/100,1.6)*1.6:0,ctx.currentTime,t);
 /* 店主のセリフ: voice/a (玄野武宏) と voice/b (青山龍星)。読めないときは合成音 */
@@ -1037,8 +1039,8 @@ function openAsk(k){stage=k;drawAsk();$('ask').hidden=false;$('ask').scrollIntoV
 let wait=false;$('orderb').onclick=async()=>{if(seq.length||wait)return;if(!on){wait=true;await enter();wait=false;if(!on)return}loadCalls();orderVoice(pref);clearBowl();seq=[0];openAsk(0);cap(q('vend','券売機で食券を選んでください'))};
 $('askno').onclick=()=>{stopSeq();meSaid=1;cap('またあとで、たのんでください。')};
 $('askok').onclick=()=>{const k=stage;stopSeq();if(!on)return;seq=[0];const vp=orderVoice(pref),tk=seq,next=()=>{if(!menu[2]){cook(null);return}later(.2,()=>{tell2('sa','s_tic');cap(q(W('sa'),'「食券、いただきます！」'))});later(2.2,()=>{tell2('sa','r_ask');cap(q(W('sa'),'「白飯か、まぶし、どっちですか？」'))});later(2.9,()=>openAsk(2))};
-  if(k===0){fire(by('vend'),0,1.15);cap(q('vend','食券を買いました'));const m=MODES[mode],w1=m.seat?.includes('gl')?3.5:0;if(m.seat){gen++;resetSeats();meSaid=0;const t=gen;loadCalls().then(()=>{for(const g of GUEST)if(m.seat.includes(g.k)&&t===gen&&on)guest(g,t,'with')})}later(w1+2+Math.min(3,Math.max(0,freeAt(W('sb'),4)-nowS()-2)),()=>{if(crew())shout('sb','s_ask',1.1);else{fire(by('master'),B.ask[0],1.15,true);bubble(by('master'),'お好みは？')}cap(crew()?q('sb','「お好み、ありますか？」'):q('master','「お好みは？」'))});later(w1+2.5,()=>openAsk(1));return}
-  vp.then(r=>{if(!on||seq!==tk)return;const b=r[4];if(b)mine('mouth',b,.75);cap(`あなた「${myCall([...pref])}」`);const d=b?b.duration:1;later(d+.1,()=>meSaid=1);later(d+(MODES[mode].seat?.includes('gr')?4.8:.5),next)})};
+  if(k===0){fire(by('vend'),0,1.15);cap(q('vend','食券を買いました'));const m=MODES[mode],w1=m.seat?.includes('gl')?(m.call?2.3:3.5):0;if(m.seat){gen++;resetSeats();meSaid=0;const t=gen;loadCalls().then(()=>{for(const g of GUEST)if(m.seat.includes(g.k)&&t===gen&&on)guest(g,t,'with')})}later(w1+2+Math.min(3,Math.max(0,freeAt(W('sb'),4)-nowS()-2)),()=>{if(crew())shout('sb','s_ask',1.1);else{fire(by('master'),B.ask[0],1.15,true);bubble(by('master'),'お好みは？')}cap(crew()?q('sb','「お好み、ありますか？」'):q('master','「お好みは？」'))});later(w1+2.5,()=>openAsk(1));return}
+  vp.then(r=>{if(!on||seq!==tk)return;const b=r[4];if(b)mine('mouth',b,.75);cap(`あなた「${myCall([...pref])}」`);const d=b?b.duration:1;later(d+.1,()=>meSaid=1);later(d+(MODES[mode].seat?.includes('gr')?(crew()?1.2:4.8):.5),next)})};
 //
 const AJI={nin:['刻みにんにくをひとさじ。ぐっとパンチが出ました'],sho:['おろし生姜を少し。後味がすっきりします'],tou:['豆板醤をひとさじ。辛みとコクが入りました'],su:['お酢をひと回し。最後まで軽く食べられます']};let ajiDo=null;
 $('aji').onclick=e=>{const b=e.target.closest('button');if(b&&ajiDo)ajiDo(b.dataset.x)};
@@ -1053,9 +1055,9 @@ async function cook(rc){stopSeq();if(!on)return;const o=[...pref],[n,a,y]=o,[it,
     if(rc){add(K,S('board'),q('board','チャーシューを細かく刻んでいます'));add(K+2.4,S('board',toBuf(V.tare(1)),.9,true),q('board','ネギとタレをからめて、ご飯にのせます'))}else add(K,()=>mine('bowl',B.tap[0],.3),'ご飯をよそっています');
     const R=K+(rc?4.3:1.8);sayAt(R,'sa',rc?'r_m':'r_w',1.15,q(W('sa'),`「はい、${rn}です！お先にどうぞ！」`));add(R+1,()=>{reach(W('sa'),'me');mine('bowl',null,.5);setRice('me',rc,1)});add(R+3.3,()=>{riceBite('me');mine('bowl',B.tap[0],.5);rl=.85;setTimeout(()=>on&&setRice('me',rc,rl),700)},rc?'ラーメンの前に、まぶしをひと口':'ラーメンより先に、白飯が来ました');K=R+4.6}
   else add(D+.15,()=>{if(crew())echo(0,'s_yo')});
-  const T=K+[20,15.4,12.2][n],Y=T+4.4,E=Y+2.6,aj=line('master','aji'),AJ=aj?aj.duration+.3:0,E2=E+len(omc),E3=E2+len(itb),F=Math.max(E+2.6,E3+len(orb)+.3)+AJ;
+  const T=K+[28,24,20][n],Y=T+4.4,E=Y+2.6,aj=line('master','aji'),AJ=aj?aj.duration+.3:0,E2=E+len(omc),E3=E2+len(itb),F=Math.max(E+2.6,E3+len(orb)+.3)+AJ;
   add(K,S('board'),q('board','ネギを刻んでいます'));add(K+2.7,S('pot',tare,1.5,true),q('pot',['タレは控えめに、ひとすくい','タレを、ふたすくい','タレを、三すくい。濃いめです'][a]));add(K+5.2,S('board',oil,.8,true),q('board',['鶏油は、控えめに','鶏油を、ひとかけ','鶏油を、たっぷり回しかけています'][y]));
-  add(K+7.2,()=>kon(2.8),q('pot','寸胴をコンコンとまぜて、スープをすくいます'));add(K+8.8,()=>fire(by('pot'),B.kan[Math.floor(Math.random()*2)],1.5,true));add(K+9.5,S('pot',B.pour[0],1.2,true),q('pot','熱いスープを、丼に注いでいます'));
+  add(K+7.2,()=>kon(2.8),q('pot','寸胴をコンコンとまぜて、スープをすくいます'));add(K+13.5,()=>kon(2.4),q('pot','もう一度、寸胴の底からまぜています'));add(K+8.8,()=>fire(by('pot'),B.kan[Math.floor(Math.random()*2)],1.5,true));add(K+9.5,S('pot',B.pour[0],1.2,true),q('pot','熱いスープを、丼に注いでいます'));
   if(crew())sayAt(T-1.4,'sa','s_men',1);add(T,S('yukiri'),q('yukiri',['じっくりゆでて、平ザルで湯切りです','麺が上がりました。平ザルで湯切りです','固めの丼から先に、平ザルで湯切りです'][n]));add(T+2.3,S('yukiri'),q('yukiri','もう一度、しっかり湯切り'));add(Y,()=>{fire(by('board'),B.tap[0],1,true);at(.9,()=>fire(by('board'),B.tap[1],.9,true))},q('board',it?'チャーシュー5枚、ほうれん草、海苔をのせています':'チャーシュー、ほうれん草、海苔をのせています'));
   if(crew())sayAt(E-1.75,'sa','s_n2',1);boss(E,omc,1.2,q('master',`「はい、お待たせしました！ ${full}です！」`));add(E,()=>bubble(by('master'),CT.omc));boss(E2,itb,1.2);boss(E3,orb,1.2);
   add(E+.6,()=>reach('master','me'));add(E+1,()=>{mine('bowl');show()});if(aj)sayAt(F-AJ,'master','aji',1.2,q('master','「味濃い薄いあったら、言ってください！」'));add(F,()=>{},'目の前に丼が置かれました。いただきます');
@@ -1100,8 +1102,8 @@ for(const s of SRC){const g=$('s-'+s.k);let d=null;place(s);
   g.onpointermove=e=>{if(!d)return;const[x,y]=pt(e);if(Math.hypot(x-d.sx,y-d.sy)>6)d.m=1;if(d.m){move(s,x-d.x,y-d.y);cap(`${s.n}：${where(s)}`)}};
   g.onpointerup=g.onpointercancel=()=>{if(d){if(d.m&&s.loop)cap(`${s.n}：${where(s)}`);else hit(s);d=null}};
   g.onkeydown=e=>{const m={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(m){e.preventDefault();move(s,s.x+m[0],s.y+m[1]);cap(`${s.n}：${where(s)}`)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();hit(s)}}}
-function hit(s){if(!on){cap('「のれんをくぐる」を押すと音が鳴ります。');return}if(s.k==='sa'||s.k==='sb'){const l=['s_ira','s_ari2','s_yo',s.k==='sa'?'s_men':'s_sage'];if(!line(s.k,l[0]))loadCalls();shout(s.k,l[Math.floor(Math.random()*4)]);cap(`${s.n}：${where(s)}`);return}if(s.k==='radio'){R.user=!(s.lv>0);radioSet();if(s.lv)ping(s);cap(s.lv?`${s.n}：${where(s)}`:'ラジオを止めました。');return}if(s.loop){s.lv=s.lv?0:MODES[mode][s.k]||{pot:.6,rain:.18,fan:.5}[s.k];setLoop(s,s.lv);if(s.lv){ping(s);if(s.k==='pot')kon()}cap(s.lv?`${s.n}：${where(s)}`:`${s.n}を止めました。もう一度タップすると鳴ります。`);return}const n=fire(s);if((s.k==='gl'||s.k==='gr')&&n)slurp(s.k,n.buffer.duration);cap(`${s.n}：${where(s)}`)}
-$('mix').innerHTML=SRC.map(s=>`<div class="ch"><b>${s.n}</b><input type="range" min="0" max="200" value="100" id="v-${s.k}" aria-label="${s.n}の音量"><span>${s.k==='radio'?'<label class="btn" for="rf">曲を入れる</label>':s.k==='sa'||s.k==='sb'?'':`<input type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" id="f-${s.k}"><label class="btn" for="f-${s.k}">差し替え</label>`}</span><p class="fn" id="n-${s.k}"></p></div>`).join('');
+function hit(s){if(!on){cap('「のれんをくぐる」を押すと音が鳴ります。');return}if(/^s[a-d]$/.test(s.k)){const l=['s_ira','s_ari2','s_yo',s.k==='sa'?'s_men':s.k==='sb'?'s_sage':'s_mat'];if(!line(s.k,l[0]))loadCalls();shout(s.k,l[Math.floor(Math.random()*4)]);cap(`${s.n}：${where(s)}`);return}if(s.k==='radio'){R.user=!(s.lv>0);radioSet();if(s.lv)ping(s);cap(s.lv?`${s.n}：${where(s)}`:'ラジオを止めました。');return}if(s.loop){s.lv=s.lv?0:MODES[mode][s.k]||{pot:.6,rain:.18,fan:.5}[s.k];setLoop(s,s.lv);if(s.lv){ping(s);if(s.k==='pot')kon()}cap(s.lv?`${s.n}：${where(s)}`:`${s.n}を止めました。もう一度タップすると鳴ります。`);return}const n=fire(s);if((s.k==='gl'||s.k==='gr')&&n)slurp(s.k,n.buffer.duration);cap(`${s.n}：${where(s)}`)}
+$('mix').innerHTML=SRC.map(s=>`<div class="ch"><b>${s.n}</b><input type="range" min="0" max="200" value="100" id="v-${s.k}" aria-label="${s.n}の音量"><span>${s.k==='radio'?'<label class="btn" for="rf">曲を入れる</label>':/^s[a-d]$/.test(s.k)?'':`<input type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg" id="f-${s.k}"><label class="btn" for="f-${s.k}">差し替え</label>`}</span><p class="fn" id="n-${s.k}"></p></div>`).join('');
 async function decode(k){const c=custom[k];try{const b=await ctx.decodeAudioData(c.raw.slice(0)),m=ctx.createBuffer(1,b.length,b.sampleRate),o=m.getChannelData(0);for(let i=0;i<b.numberOfChannels;i++){const d=b.getChannelData(i);for(let j=0;j<d.length;j++)o[j]+=d[j]/b.numberOfChannels}let p=0;for(const v of o)p=Math.max(p,Math.abs(v));if(p)for(let j=0;j<o.length;j++)o[j]*=.9/p;c.buf=m;c.raw=null;if(by(k).loop){by(k).lv=on?(MODES[mode][k]||.7):0;setLoop(by(k),by(k).lv)};$('n-'+k).textContent='差し替え中：'+c.name}catch{delete custom[k];$('n-'+k).textContent='この音は読み込めませんでした。'}}
 for(const s of SRC){$('v-'+s.k).oninput=e=>{vols[s.k]=+e.target.value;if(s.bus)s.bus.gain.setTargetAtTime(lev(s),ctx.currentTime,.05)};
   if(s.k==='radio')$('v-radio').addEventListener('input',()=>{$('rvol').value=vols.radio;try{localStorage.setItem('menya-rv',vols.radio)}catch{}});
