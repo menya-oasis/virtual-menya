@@ -79,6 +79,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=fil
     <div class="ask" id="ask" hidden><div class="ah"><h2>どれにしますか？</h2></div><div id="cb"><svg id="sv" viewBox="-46 -46 94 96" role="img"></svg><div><p id="ph" aria-live="polite"></p><p class="s2" id="s2"></p></div></div><div id="opts"></div><div class="acts"><button id="askok">この食券を買う</button><button id="askno">やめる</button></div></div></div>
   <div class="b"><p id="cap" aria-live="polite">最初は音量を小さめにしてから入ってください。</p>
     <p class="lab">あなたの声</p><div class="seg" id="mv"><button data-l="1">お手本を流す</button><button data-l="0">自分で言う</button></div>
+    <p class="lab">具材の説明</p><div class="seg" id="mx"><button data-l="1">あり</button><button data-l="0">なし</button></div>
     <p class="lab">ラジオ</p>
     <div class="rd"><p id="rnow"></p><div class="acts"><input type="file" id="rf" accept="audio/*,.mp3,.m4a,.flac,.wav,.ogg,.aac,.opus" multiple><label class="btn" for="rf">好きな曲を入れる</label><button class="sec" id="rplay">止める</button><button class="sec" id="rnext">次の曲</button><button class="sec" id="rtone"></button></div><label for="rvol">ラジオの音量</label><input type="range" id="rvol" min="0" max="200" value="100"><ul id="rlist"></ul></div>
     <p class="lab">立体音響</p><div class="seg" id="eng"></div>
@@ -86,7 +87,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=fil
     <label class="lab" for="vol">店全体の音量</label><input type="range" id="vol" min="0" max="100" value="60">
     <div class="acts"><button class="sec" id="blk">画面を暗くする</button><button class="sec" id="rst">配置を戻す</button><a class="back" href="./">店を選びなおす</a></div></div>
 </div></div>
-<div class="band use"><div class="in" style="display:block"><h2>お品書き</h2><dl class="tops"><div><dt>塩</dt><dd>澄んだ鶏のスープに、塩だれと柚子を合わせます。</dd></div><div><dt>醤油</dt><dd>数種類の醤油を合わせたタレに、鶏の油の香りを重ねます。</dd></div><div><dt>煮干し</dt><dd>煮干しの香りを出しながら、すっきり仕上げます。刻んだ玉ねぎ入りです。</dd></div><div><dt>特製</dt><dd>豚と鶏のチャーシュー、ワンタン2個、味玉が入ります。塩、醤油、煮干しのどれでも選べます。</dd></div></dl><p style="margin:14px 0 0">この店では、作っているあいだの効果音を鳴らしません。聞こえるのは、店の人の声、麺をすする音、丼を置く音です。</p></div></div>
+<div class="band use"><div class="in" style="display:block"><h2>お品書き</h2><dl class="tops"><div><dt>塩</dt><dd>地鶏の澄んだスープに、塩だれと柚子を合わせます。</dd></div><div><dt>醤油</dt><dd>5種類の醤油をブレンドしたタレに、鶏の油の香りを重ねます。</dd></div><div><dt>煮干し</dt><dd>煮干しをひと晩水出しして、すっきり仕上げます。刻んだ玉ねぎ入りです。</dd></div><div><dt>特製</dt><dd>豚と鶏のチャーシュー、ワンタン2個、味玉が入ります。塩、醤油、煮干しのどれでも選べます。</dd></div></dl><p style="margin:14px 0 0">この店では、作っているあいだの効果音を鳴らしません。聞こえるのは、店の人の声、麺をすする音、丼を置く音です。「具材の説明」を「あり」にすると、丼を置いた店主が、麺、チャーシュー、スープのことを話してくれます。</p></div></div>
 <div class="band"><div class="in"><h2>音をひとつずつ調整する</h2><div class="mix" id="mix"></div></div></div>
 <div class="band"><div class="in" style="font-size:14px"><p style="margin:0">店主の声：VOICEVOX:雀松朱司<br>店員の声：VOICEVOX:WhiteCUL<br>あなたの声：VOICEVOX:白上虎太郎<br>お客さんの声：VOICEVOX:玄野武宏、VOICEVOX:九州そら<br>ラジオの曲：しゃろう<br>食べる音：diggy、marcjunker、scottc6115（Freesound、CC0）<br>立体音響：ExoSpace（ROOM、Pro 14 v2、AIR 9）　© 麺屋おあしす (Menya Oasis)<br>架空の店です。実在の店とは関係ありません。</p></div></div>
 <button id="dark" hidden>画面をタップすると戻ります</button>
@@ -970,7 +971,7 @@ async function vo(k){if(VO[k])return VO[k];try{const r=await fetch('voice/'+k+'.
 async function say(w,ns,text,tok,c,g=1){const mute=w==='me'&&!myV,l=(await Promise.all([].concat(ns).filter(Boolean).map(n=>vo(DIR[w]+'/'+n)))).filter(Boolean),d=l.reduce((s,b)=>s+b.duration+.02,0)||Math.max(.9,text.length*.14);await zz(0,tok);
   for(let t;(t=(bz[w]||0)-nowS())>0;)await zz(t,tok);bz[w]=nowS()+d+(mute?1:0)+.2;bubble(w==='me'?{x:ME[0],y:ME[1]-52}:by(w),text,w==='me'?'#7a5200':w==='gl'||w==='gr'?'#1d4f7a':'#b81f15');if(c)cap(c);
   if(mute||!l.length)await zz(d+(mute?1:0),tok);else for(const b of l){if(w==='me')mine('slurp',b,.8);else fire(by(w),b,g,true);await zz(b.duration+.02,tok)}await zz(.2,tok)}
-const MENU=['塩ラーメン','醤油ラーメン','煮干しラーメン','特製塩','特製醤油','特製煮干し'],ABOUT=['澄んだ鶏のスープに、塩だれと柚子。いちばん静かな味です。','数種類の醤油を合わせたタレと、香りのいい鶏の油です。','煮干しの香りをきれいに出した、すっきりしたスープです。'],TOKU='豚と鶏のチャーシュー、ワンタン2個、味玉が入ります。';
+const MENU=['塩ラーメン','醤油ラーメン','煮干しラーメン','特製塩','特製醤油','特製煮干し'],ABOUT=['地鶏の澄んだスープに、塩だれと柚子。いちばん静かな味です。','5種類の醤油をブレンドしたタレと、香りのいい鶏の油です。','煮干しをひと晩水出しした、すっきりしたスープです。'],TOKU='豚と鶏のチャーシュー、ワンタン2個、味玉が入ります。';
 const load=(k,d,m)=>{try{const v=JSON.parse(localStorage.getItem(k));if(Array.isArray(v)&&v.length===d.length&&v.every((x,i)=>Number.isInteger(x)&&x>=0&&x<m[i]))return v}catch{}return d},keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let tic=load('menya-mt',[4],[6]);
 const F=v=>v.toFixed(1);function rnd0(s){return()=>(s=s*16807%2147483647)/2147483647}
@@ -1049,6 +1050,10 @@ async function tsukuru(o,tok){const st=full(o.i),t=st.t,c=x=>{if(o.me)cap(q('dai
   setDai(st,4);c(st.sp?'豚と鶏のチャーシュー、ワンタン、味玉を、ひとつずつ置いています':'チャーシューとメンマを、そっと置いています');await zz(3.4,tok);
   setDai(null);if(o.me){reach('master','me');const v=await vo('ma/s'+o.i);await Promise.all([say('master','s'+o.i,`お待たせしました。${MENU[o.i]}です`,tok,q('master',`「お待たせしました。${MENU[o.i]}です」`),1.1),(async()=>{await zz(Math.max(.6,(v?v.duration:2.4)-.35),tok);setBowl('me',st);setLand('me');await zz(.55,tok);mine('bowl',B.don[0],1)})()]);eatMe(o,st,tok).catch(e=>{if(e!==GONE)console.error(e)})}
   else{reach('master',o.k);GS[o.k]=st;setBowl(o.k,st);setLand(o.k);at(.5,()=>fire(by(o.k),B.don[1],.85,true));await say('master','svg','お待たせしました。どうぞ',tok);o.ok()}}
+/* 具材の説明: 着丼のときに店主が話す。途中で「なし」にすると、そこで止まる */
+let exOn=true;try{exOn=localStorage.getItem('menya-mx')!=='0'}catch{}
+async function setsu(st,tok){for(const[f,t]of[['x_men','麺は、自家製麺です'],['x_buta','チャーシューは、岩中豚です'],['x_s'+st.t,['スープは、地鶏のうまみを、塩だけで引き出しています','スープは、5種類の醤油をブレンドしています','スープは、煮干しを、ひと晩水出ししています'][st.t]],...(st.sp?[['x_wan','ワンタンは、ひとつずつ、手包みです']]:[])]){if(!exOn)return;await say('master',f,t,tok,q('master',`「${t}」`));await zz(.3,tok)}}
+const drawX=()=>{for(const b of $('mx').children)b.setAttribute('aria-pressed',String((b.dataset.l==='1')===exOn))};$('mx').onclick=e=>{const b=e.target.closest('button');if(!b)return;exOn=b.dataset.l==='1';try{localStorage.setItem('menya-mx',exOn?'1':'0')}catch{}drawX();cap(exOn?'丼を置くときに、店主が具材を説明します。':'具材の説明なしで、すぐに食べはじめます。')};drawX();
 /* 注文の画面 */
 let answer=null;
 function drawAsk(){const i=tic[0];$('opts').innerHTML=`<fieldset style="--n:3"><legend>食券</legend>${MENU.map((t,j)=>`<button type="button" data-j="${j}" aria-pressed="${i===j}">${t.replace('ラーメン','<wbr>ラーメン')}</button>`).join('')}</fieldset>`;
@@ -1056,10 +1061,10 @@ function drawAsk(){const i=tic[0];$('opts').innerHTML=`<fieldset style="--n:3"><
 const openAsk=()=>{drawAsk();$('ask').hidden=false;$('ask').scrollIntoView({block:'nearest',behavior:'smooth'})},shut=()=>{$('ask').hidden=true};
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;tic[0]=+b.dataset.j;keep('menya-mt',tic);drawAsk();$('opts').querySelector(`[data-j="${tic[0]}"]`).focus({preventScroll:true})};
 $('askno').onclick=()=>{shut();busy=false;cap('ごゆっくりどうぞ。決まったら「食券を買う」を押してください。')};
-$('askok').onclick=()=>{shut();if(!on)return;const tok=gen,i=tic[0];(async()=>{fire(by('vend'),0,1.1);cap(q('vend',`「${MENU[i]}」の食券を買いました`));vo('ma/s'+i);await zz(2.2,tok);await say('ok','tic','食券、お預かりします',tok,q('ok','「食券、お預かりします」'));await say('me','one','お願いします',tok,'あなた「お願いします」');await say('ok','r'+i,MENU[i]+'ですね',tok,q('ok',`「${MENU[i]}ですね」`));await zz(.3,tok);await say('ok','sho','少々お待ちください',tok,q('ok','「少々お待ちください」'));
+$('askok').onclick=()=>{shut();if(!on)return;const tok=gen,i=tic[0];(async()=>{fire(by('vend'),0,1.1);cap(q('vend',`「${MENU[i]}」の食券を買いました`));vo('ma/s'+i);if(exOn)for(const n of['x_men','x_buta','x_s'+i%3,...(i>2?['x_wan']:[])])vo('ma/'+n);await zz(2.2,tok);await say('ok','tic','食券、お預かりします',tok,q('ok','「食券、お預かりします」'));await say('me','one','お願いします',tok,'あなた「お願いします」');await say('ok','r'+i,MENU[i]+'ですね',tok,q('ok',`「${MENU[i]}ですね」`));await zz(.3,tok);await say('ok','sho','少々お待ちください',tok,q('ok','「少々お待ちください」'));
   myO={k:'me',me:1,i};const wait=cook||Q.length;Q.unshift(myO);await zz(1,tok);await say('ok','miz','お水、どうぞ',tok,wait?'店主はいま、前の人の一杯を作っています。次があなたの分です':'',.95);mine('bowl',B.tap[0],.35)})().catch(e=>{if(e!==GONE)console.error(e)})};
 async function eatMe(o,st,tok){o.eat=1;const show=()=>setBowl('me',st),zu=async t=>{cap(t);const b=pick(B.me);mine('slurp',b,.4);slurp('me',b.duration);await zz(1.5,tok);show();await zz(Math.max(1.9,b.duration-.3),tok)},soup=async t=>{cap(t);sip('me');mine('slurp',B.gulp[0],.48);await zz(1.7,tok);st.soup=Math.max(.6,st.soup-.1);show();await zz(1.9,tok)},bite=async(t,f,snd)=>{cap(t);nod('me');if(snd)mine('slurp',snd,.36);await zz(1.2,tok);f();show();await zz(2.4,tok)};
-  await zz(.5,tok);await say('master','sup','スープから、どうぞ',tok,q('master','「スープから、どうぞ」'));await say('me','ita','いただきます',tok,'あなた「いただきます」');
+  await zz(.5,tok);await setsu(st,tok);await say('master','sup','スープから、どうぞ',tok,q('master','「スープから、どうぞ」'));await say('me','ita','いただきます',tok,'あなた「いただきます」');
   await soup(['まずはスープ。すっと澄んだ塩味のあとから、鶏のうまみが広がります','まずはスープ。醤油の香りがふわっと立って、鶏のコクが続きます','まずはスープ。煮干しの香りがきれいに抜けて、苦みは残りません'][st.t]);
   const T=['細くてまっすぐな麺です。するっ','歯切れがよくて、小麦の香りがします',['柚子の香りが、ふっと変わり目をつくります','鶏の油が麺について、つやつやしています','刻んだ玉ねぎが、しゃきっと甘い'][st.t],'スープと麺が、いっしょに上がってきます','あと少しです'],N=5;
   for(let i=0;i<N;i++){st.nood=1-(i+1)/N;await zu(i===N-1?'最後の麺を、するっ':T[i]);
