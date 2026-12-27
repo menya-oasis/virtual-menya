@@ -1,6 +1,20 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="ヘッドホンで聴く、雪の夜の味噌ラーメンの店。店主が目の前の中華鍋で、野菜と味噌を炒めてくれます。白飯の食べ方も選べます。">
+<meta property="og:title" content="麺屋おあしす 味噌">
+<meta property="og:description" content="ヘッドホンで聴く、雪の夜の味噌ラーメンの店。店主が目の前の中華鍋で、野菜と味噌を炒めてくれます。白飯の食べ方も選べます。">
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="麺屋おあしす">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0e4b4a">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>麺屋おあしす 味噌</title>
-<meta name="claude:search" content="ヘッドホンやイヤホンで、雪の夜の味噌ラーメンの店に座っている気分になれる立体音響ページ。店主が中華鍋で野菜を長く炒める音が、目の前から聞こえる。味噌か特製味噌、白飯の食券を選び、白飯は好きなときに自分で食べ方を選ぶ。上から見た店内の絵の中で、鍋と丼が動く。藍色の画面。バイノーラル、環境音アプリ、ラーメン体験の仲間。">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1622);--ink:light-dark(#14202f,#eef3fa);--sub:light-dark(#4e5d70,#b2c0d2);--teal:light-dark(#1f4a78,#183a60);--teal2:light-dark(#132f52,#0f2541);--yel:#ffbf69;--line:light-dark(#d6dfe9,#2a3a50);--soft:light-dark(#fff0db,#1c2a3d);--red:#d2342a}
@@ -60,7 +74,10 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=fil
 .stm.yu path{animation-iteration-count:infinite;stroke-width:6}#map.still .hono,#map.still .mz{animation:none}
 @media(prefers-reduced-motion:reduce){.hono,.mz{animation:none}}
 #rq h2{margin-bottom:0}#rq button{word-break:keep-all}.rice svg{width:108px;height:104px}#rq button[aria-pressed=true]{outline:3px solid var(--yel);outline-offset:2px}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:8px 6px;color:#fff;font-weight:700;text-underline-offset:4px}
 </style>
+</head>
+<body>
 <div class="band shop"><div class="in">
   <div class="pic"><svg id="map" viewBox="0 0 600 660" role="group" aria-label="上から見た店内。音の出るものを動かせます"></svg></div>
   <div class="a"><h1>麺屋おあしす 味噌</h1><p class="lead">ヘッドホンかイヤホンで聴いてください。雪の夜の、味噌ラーメンの店です。店主が目の前の中華鍋で、野菜と味噌を炒めてくれます。</p>
@@ -74,7 +91,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=fil
     <p class="lab">立体音響</p><div class="seg" id="eng"></div>
     <p class="lab">動作の軽さ</p><div class="seg" id="lt"><button data-l="0" aria-pressed="true">ふつう</button><button data-l="1" aria-pressed="false">軽量モード</button></div>
     <label class="lab" for="vol">店全体の音量</label><input type="range" id="vol" min="0" max="100" value="60">
-    <div class="acts"><button class="sec" id="blk">画面を暗くする</button><button class="sec" id="rst">配置を戻す</button></div></div>
+    <div class="acts"><button class="sec" id="blk">画面を暗くする</button><button class="sec" id="rst">配置を戻す</button><a class="back" href="./">店を選びなおす</a></div></div>
 </div></div>
 <div class="band use"><div class="in" style="display:block"><h2>お品書き</h2><dl class="tops"><div><dt>味噌</dt><dd>炒めた野菜とひき肉、刻んだチャーシュー、メンマ、ネギ、おろし生姜がのります。麺は、黄色いちぢれた太麺です。</dd></div><div><dt>特製味噌</dt><dd>味噌ラーメンに、大きなチャーシュー3枚、味玉、海苔3枚を足した一杯です。</dd></div><div><dt>白飯</dt><dd>届いたら、食べたいときに自分で食べ方を選びます。スープをかけて食べるか、どんぶりに入れて食べるかの2択です。どんぶりに入れるのは、麺を食べ終わってからです。</dd></div></dl><p style="margin:14px 0 0">注文すると、店主が1分ほどかけて鍋をふります。油、ニンニクとひき肉、野菜、味噌、スープの順に、音が変わっていきます。仕上げは、盛り付け専用の店員の担当です。鍋の音が大きいときは、下の「中華鍋」で調整できます。</p></div></div>
 <div class="band"><div class="in"><h2>音をひとつずつ調整する</h2><div class="mix" id="mix"></div></div></div>
@@ -1153,3 +1170,5 @@ idle();
 }
 
 </script>
+</body>
+</html>
