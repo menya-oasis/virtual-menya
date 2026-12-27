@@ -160,8 +160,15 @@ function makeSynth(sr){
   sp.abura=n=>{const o=buf(n*.55+.5);for(let k=0;k<n;k++){const t=.03+k*.55;ring(o,t,[720,1650,2700],.035,.16);for(let i=0;i<4;i++){const f=150+rnd()*130,q=.03+rnd()*.03,l=lp(600);add(o,t+.1+i*.07+rnd()*.03,q*5,x=>(Math.sin(6.2832*(f*x+f*2.6*x*x))*.8+l(nz())*.8)*Math.exp(-x/q)*Math.min(1,x*260)*.7)}}return fin(o,.75)};
   /* ニンニク: 容器からすくって、のせる */
   sp.nin=n=>{const o=buf(n*.55+.4);for(let k=0;k<n;k++){const t=.03+k*.55,l=lp(850);add(o,t,.12,x=>l(nz())*Math.sin(Math.PI*x/.12)*.7);ring(o,t+.13,[1500,2650,3900],.03,.3);add(o,t+.3,.07,x=>l(nz())*Math.exp(-x/.014)*1.3)}return fin(o,.7)};
-  /* 重い丼を高台に置く */
-  sp.don=()=>{const o=buf(1.1),l=lp(520),m=lp(1400);add(o,.02,.45,x=>(Math.sin(6.2832*(92*x+1.2*Math.exp(-x*30)*.1))*1.5*Math.exp(-x/.07)+Math.sin(6.2832*178*x)*.8*Math.exp(-x/.045)+l(nz())*1.2*Math.exp(-x/.03)+m(nz())*.5*Math.exp(-x/.008))*Math.min(1,x*900));ring(o,.022,[640,1180,1910],.05,.22);add(o,.13,.2,x=>(Math.sin(6.2832*118*x)*.5+l(nz())*.4)*Math.exp(-x/.03));return fin(o)};
+  /* 重い丼を置く: 陶器の底が当たる「ゴ」、台に重みが乗る「トッ」、すぐ止まる響き、少し遅れて座り直し、汁の揺れ。v=0 重め 1 乾いた硬め 2 汁多め */
+  sp.don=(v=0)=>{const P=[{lo:1,hi:.8,ring:1,slosh:.5},{lo:.65,hi:1.45,ring:1.5,slosh:.2},{lo:1.1,hi:.6,ring:.7,slosh:1.5}][v],o=buf(1.2);
+    const hit=(t,g)=>{const c=bp(3100,.8),w=bp(260,1.1),l=lp(900);add(o,t,.3,x=>(c(nz())*2.2*P.hi*Math.exp(-x/.0035)
+      +(Math.sin(6.2832*(86*x+.09*(1-Math.exp(-x*40))))*1.5*Math.exp(-x/.055)+Math.sin(6.2832*157*x)*.7*Math.exp(-x/.038))*P.lo
+      +w(nz())*1.6*Math.exp(-x/.028)+l(nz())*.7*Math.exp(-x/.014)
+      +(Math.sin(6.2832*523*x)*.5*Math.exp(-x/.030)+Math.sin(6.2832*1137*x)*.34*Math.exp(-x/.021)+Math.sin(6.2832*1876*x)*.22*Math.exp(-x/.013)+Math.sin(6.2832*2960*x)*.12*Math.exp(-x/.007))*P.ring)*g*Math.min(1,x*2500))};
+    hit(.02,1);hit(.062,.34);hit(.093,.13);
+    const s=lp(750),m=lp(9);add(o,.08,.8,x=>s(nz())*(.35+m(nz())*5)*Math.sin(Math.PI*Math.min(1,x/.8))*Math.exp(-x/.26)*P.slosh*.8);
+    return fin(o)};
   /* 丼を並べる */
   sp.narabe=n=>{const o=buf(n*.42+.5);for(let k=0;k<n;k++){const t=.03+k*.42+rnd()*.06,l=lp(700);add(o,t,.12,x=>(Math.sin(6.2832*165*x)*.7+l(nz()))*Math.exp(-x/.02));ring(o,t,[860+rnd()*160,1650+rnd()*260,2700],.05,.3)}return fin(o,.7)};
   /* 天地返し: 麺を下から引き上げて、ヤサイと入れ替える */
@@ -1013,26 +1020,19 @@ async function eatG(k,tok){const s=by(k),st=GS[k];let i=0;
     await hold(1,2.5,tok);sip(k);fire(s,B.gulp[0],.6,true);await zz(2,tok);Object.assign(st,{nood:0,veg:0,pork:0,soup:.25});setBowl(k,st);await zz(1.4,tok);raise(k);fire(s,B.don[0],.6,true);await zz(1.2,tok);setBowl(k,null);wipe(k);fire(s,B.wipe[0],.8,true);await zz(1.5,tok);
     await say(k,'got','ごちそうさまでした',tok,'',1.2);walk(k,-1);at(1.6,()=>fire(by('door'),0,.7));await say(pick(['master','sa']),'ari','ありがとうございます',tok,'',.95);await zz(1.2,tok);body(k).style.opacity=0;GS[k]=null;fire(by('sa'),B.narabe[0],.25,true)}
   await hold(1.5,4,tok);fire(by('door'),0,.7);await say('sa','nex','お次の方、どうぞ',tok);body(k).style.opacity=1;walk(k,1);fire(by('vend'),0,.8);await zz(2.8,tok);fire(by('mizu'),0,.7);await zz(1.5,tok)}
-async function topping(c,tok,mine0){const[v,n,a,k]=c,cp=t=>mine0&&cap(t);fire(by('yasai'),B.yasai[v],1.1,true);cp(q('yasai',['ヤサイを、軽くひとつかみ','ヤサイを、ふたつかみ','ヤサイを、三回盛っています','ヤサイを、四回。山になっていきます'][v]));await zz(B.yasai[v].duration*.92,tok);
-  if(a>0){const b=B.abura[a-1];fire(by('master'),b,.9,true);cp(q('master',['','背脂を、ひとすくい','背脂を、ふたすくい','背脂を、三すくい。上から流れ落ちます'][a]));await zz(b.duration*.9,tok)}
-  if(n>0){const b=B.nin[Math.min(2,Math.max(0,n-2))];fire(by('master'),b,.85,true);cp(q('master',['','ニンニクを、少しだけ','ニンニクを、ひとさじ','ニンニクを、ふたさじ','ニンニクを、三さじ。もう匂いが来ています'][n]));await zz(b.duration*.9,tok)}
-  if(k){fire(by('master'),B.tare1[0],1,true);cp(q('master','上から、しょうゆダレをかけています'));await zz(1,tok)}}
+async function topping(c,tok,mine0){const[v,n,a,k]=c;if(mine0)cap(q('master','コールどおりに盛っています'));await zz(1.2,tok)}
 function serve(k,st,x){setLot(lotN.filter(l=>l[0]!==x),3);reach('master',k);if(k==='me')mine('bowl',B.don[0],1.1);else fire(by(k),B.don[0],1.2,true);setBowl(k,st);setLand(k)}
 /* 着丼: 「はい、小ラーメン」で丼を置き、続けてコールどおりに読み上げる */
 const tailOf=c=>isS(c)?['sonod']:files(c).filter(Boolean),tailT=c=>isS(c)?'そのままです':phrase(c);
 async function deliver(it,sz,tail,text,put,tok,mine0){const hd='sv_'+(sz?'l':'s')+it,t=`はい、${nameOf(it,sz)}。${text}`,b=await vo('jb/'+hd);await Promise.all([say('master',[hd,...tail],t,tok,mine0?q('master',`「${t}」`):'',mine0?1.35:1.15),(async()=>{await zz((b?b.duration:1.2)*.72,tok);put()})()])}
 const LX=[212,256,300,344,388];
 async function lot(tok){lotOn=true;const m=hur()?myO:null,cp=t=>m&&cap(t);if(m)m.wait=false;const L=pick(GC.gl),Rr=pick(GC.gr),big={gl:Math.random()<.4?1:0,gr:0},bl=LX.map((x,i)=>[x,i===1?big.gl:i===2?(m?m.sz:0):i===4?1:0]);
-  fire(by('kama'),pick(B.men),1.5,true);cp(q('kama','次の5杯が始まりました。太い麺をほぐして、釜へ入れています'));await zz(3.2,tok);fire(by('kama'),pick(B.maze),1.4,true);await zz(2.6,tok);
-  setLot(bl,0);fire(by('board'),B.narabe[0],.8,true);cp(q('master','丼を5つ、並べました'));await zz(2.4,tok);setLot(bl,1);fire(by('master'),B.tare5[0],1,true);cp(q('master','しょうゆダレを、丼に張っていきます'));await zz(3.2,tok);
-  fire(by('board'),pick(B.board),1.1,true);cp(q('board','豚のかたまりを、長い包丁で厚く切っています'));await zz(3,tok);kon();await zz(1.6,tok);setLot(bl,2);fire(by('pot'),B.pour[0],1.1,true);cp(q('pot','寸胴から、熱いスープを注いでいます'));await zz(3,tok);
-  fire(by('kama'),pick(B.maze),1.3,true);await say('sa','aga','三つ、上がります',tok);fire(by('yukiri'),0,1.1);cp(q('yukiri','麺が上がりました。平ザルで、重い湯切りです'));await zz(2,tok);setLot(bl,3);await zz(.6,tok);fire(by('yukiri'),0,1);await zz(2.2,tok);
+  setLot(bl,0);cp(q('kama','次の5杯が始まりました。太い麺を釜へ入れています'));await zz(2.5,tok);setLot(bl,1);await zz(1.5,tok);setLot(bl,2);await zz(1.5,tok);
+  await say('sa','aga','三つ、上がります',tok);await zz(.8,tok);setLot(bl,3);await zz(.8,tok);
   await say('master','q_1','ニンニク入れますか？',tok,m&&q('master','左の人が、先に聞かれました'));await zz(.15,tok);await say('gl',L[0],L[1],tok,m&&q('gl',`「${L[1]}」`),1.25);await topping(L[2],tok);await deliver(0,big.gl,[L[3]],L[4]||L[1],()=>{GS.gl={c:L[2],it:0,sz:big.gl,veg:1,nood:1,pork:2,soup:1,fl:0};serve('gl',GS.gl,LX[1])},tok);await zz(.8,tok);
   if(m)await myCall(m,tok);
   await say('master','q_3','ニンニク、入れますか？',tok);await zz(.15,tok);await say('gr',Rr[0],Rr[1],tok,'',1.25);await topping(Rr[2],tok);await deliver(0,0,[Rr[3]],Rr[4]||Rr[1],()=>{GS.gr={c:Rr[2],it:0,sz:0,veg:1,nood:1,pork:2,soup:1,fl:0};serve('gr',GS.gr,LX[3])},tok);await zz(1.5,tok);setLot([],0);lotOn=false}
 async function shop(tok){try{for(;;){await Promise.all([eatG('gl',tok),eatG('gr',tok)]);await lot(tok)}}catch(e){if(e!==GONE)console.error(e)}}
-const kon=(g=2)=>fire(by('pot'),pick(B.kon),g,true);
-function ambient(){if(!lotOn){const f=pick(['maze','kon','cut','dish']);if(f==='maze')fire(by('kama'),pick(B.maze),1.1,true);else if(f==='kon')kon(1.7);else if(f==='cut')fire(by('board'),pick(B.board),.8,true);else fire(by('sa'),B.narabe[0],.35,true)}at(rd(7,15),ambient)}
 /* 食券 → 麺の量 → (前の人を待つ) → コール */
 let stage=0,answer=null;const SG=['食券を買う','麺の量は？','ニンニク入れますか？'];
 function drawAsk(){$('askh').textContent=SG[stage];$('askok').textContent=['食券を買う','これでお願いします','コールする'][stage];$('askno').textContent=stage===2?'そのままで':'やめる';$('askno').hidden=stage===1;$('lis').hidden=stage!==2;$('cb').hidden=stage!==2;
@@ -1050,7 +1050,7 @@ $('askok').onclick=()=>{if(stage===2){answer?.ok([...call]);return}shut();if(!on
 async function askCall(it,sz,tok){let ok;const p=new Promise(r=>ok=r);answer={ok,it,sz};openAsk(2);cap('呼び方を選んで、「コールする」を押してください。急がなくて大丈夫です');files(call).filter(Boolean).forEach(n=>vo('jc/'+n));const c=await p;answer=null;shut();await zz(0,tok);return c}
 async function myCall(m,tok){const nm=nameOf(m.it,m.sz);await say('master','q_'+(m.sz?'l':'s')+m.it,`${nm}の方、ニンニク入れますか？`,tok,q('master',`「${nm}の方、ニンニク入れますか？」`),1.1);
   const c=await askCall(m.it,m.sz,tok),ph=phrase(c);tailOf(c).forEach(n=>vo('jb/'+n));await say('me',files(c),ph,tok,`あなた「${ph}」`);await say('master','hai','はい',tok);await topping(c,tok,true);
-  const st={c,it:m.it,sz:m.sz,men:m.men,veg:1,nood:1,pork:9,soup:1,fl:0};await deliver(m.it,m.sz,tailOf(c),tailT(c),()=>serve('me',st,LX[2]),tok,true);cap(['軽めの山です。いただきます','着丼。いただきます','着丼。山が、丼のふちを越えています','着丼。山が高くて、向こうが見えません'][c[0]]);await zz(1.2,tok);await say('master','atu','熱いんで、気をつけて',tok);eatMe(m,st,c,tok).catch(e=>{if(e!==GONE)console.error(e)})}
+  const st={c,it:m.it,sz:m.sz,men:m.men,veg:1,nood:1,pork:9,soup:1,fl:0};await deliver(m.it,m.sz,tailOf(c),tailT(c),()=>serve('me',st,LX[2]),tok,true);await zz(1,tok);cap('丼を高台から、手元に下ろします');mine('bowl',B.don[0],.8);cap(['軽めの山です。いただきます','着丼。いただきます','着丼。山が、丼のふちを越えています','着丼。山が高くて、向こうが見えません'][c[0]]);await zz(1.2,tok);await say('master','atu','熱いんで、気をつけて',tok);eatMe(m,st,c,tok).catch(e=>{if(e!==GONE)console.error(e)})}
 async function eatMe(m,st,c,tok){const show=()=>setBowl('me',st),[v,n,a,k]=c,np=m.it?5:2,shaki=async t=>{cap(t);mine('slurp',pick(B.shaki),.4);nod('me');await zz(1.3,tok);show();await zz(1.9,tok)},zu=async t=>{cap(t);const b=pick(B.me);mine('slurp',b,.42);slurp('me',b.duration);await zz(1.5,tok);show();await zz(Math.max(1.6,b.duration-.6),tok)};
   await zz(1.2,tok);const vg=[1,1,2,3][v],vt=['まずはヤサイから。シャキシャキです',v>1?'崩さないように、山の上から少しずつ':'ヤサイにスープをからめて','やっと丼のふちが見えてきました'];for(let i=0;i<vg;i++){st.veg-=.45/vg;await shaki(vt[i])}
   cap('天地返し。麺を下から引き上げて、ヤサイを沈めます');mine('bowl',B.tenchi[0],.55);flip('me');await zz(1.8,tok);st.fl=1;st.veg*=.6;show();await zz(1.7,tok);
@@ -1064,7 +1064,7 @@ async function eatMe(m,st,c,tok){const show=()=>setBowl('me',st),[v,n,a,k]=c,np=
 async function practice(tok){const it=tic[0],sz=tic[1],nm=nameOf(it,sz);await say('master','q_'+(sz?'l':'s')+it,`${nm}の方、ニンニク入れますか？`,tok,q('master',`「${nm}の方、ニンニク入れますか？」`),1.1);const c=await askCall(it,sz,tok),ph=phrase(c);await say('me',files(c),ph,tok,`あなた「${ph}」`);await say('master','hai','はい',tok);await deliver(it,sz,tailOf(c),tailT(c),()=>{mine('bowl',B.don[0],1.1);setBowl('me',{c,it,sz});setLand('me')},tok,true);cap(`通じました。「${ph}」だと、この丼が来ます`);await zz(6.5,tok);setBowl('me',null);busy=false;cap('もう一度試すなら「コールの練習」、食べるなら「一杯たのむ」へ。')}
 let ready=null;async function enter(){if(!ready){try{ctx=new AC({sampleRate:48000,latencyHint:'playback'})}catch{ctx=new AC()}cap('仕込み中です…');for(const b of['go','orderb','prac'])$(b).disabled=true;ready=build(p=>cap(`仕込み中です… ${p}%`))}const rs=ctx.resume();await ready;try{await rs}catch{}for(const b of['go','orderb','prac'])$(b).disabled=false;if(on)return;on=true;gen++;$('go').textContent='店を出る';setVol();resetSeats();
   GS.gl={c:[2,2,1,0],it:0,sz:0,veg:.4,nood:.7,pork:1,soup:.9,fl:1};GS.gr={c:[1,1,1,0],it:0,sz:0,veg:.3,nood:.55,pork:1,soup:.85,fl:1};setBowl('gl',GS.gl);setBowl('gr',GS.gr);for(const s of SRC)if(s.loop&&s.k!=='radio'){s.lv=s.lv0;setLoop(s,s.lv)}radioSet();
-  const tok=gen;fire(by('door'));say('master','ira','いらっしゃいませ',tok).catch(()=>{});at(.9,()=>say('sa','ira','いらっしゃいませ',tok).catch(()=>{}));cap('声の少ない店内です。火の音と、麺をすする音が聞こえます。');shop(tok);at(6,ambient);for(const n of['jb/sv_s0','jb/n_l0','jb/n_r0','jb/sonod','jb/q_1','jb/q_3','jb/hai','jb/ari','ja/aga','ja/nex','ja/tic','ja/men','ja/miz','ja/ari','jd/c0','jd/got','jf/c0','jf/got'])vo(n)}
+  const tok=gen;fire(by('door'));say('master','ira','いらっしゃいませ',tok).catch(()=>{});at(.9,()=>say('sa','ira','いらっしゃいませ',tok).catch(()=>{}));cap('声の少ない店内です。火の音と、麺をすする音が聞こえます。');shop(tok);for(const n of['jb/sv_s0','jb/n_l0','jb/n_r0','jb/sonod','jb/q_1','jb/q_3','jb/hai','jb/ari','ja/aga','ja/nex','ja/tic','ja/men','ja/miz','ja/ari','jd/c0','jd/got','jf/c0','jf/got'])vo(n)}
 function leave(){on=false;gen++;timers.forEach(clearTimeout);timers=[];myO=null;busy=false;lotOn=false;answer=null;for(const k in bz)delete bz[k];shut();$('bubs').innerHTML='';for(const s of SRC)if(s.loop&&s.k!=='radio'){s.lv=0;setLoop(s,0)}radioSet();resetSeats();idle();setVol(.25);$('go').textContent='のれんをくぐる';cap('またのお越しを。')}
 const idle=()=>{setBowl('gl',{c:[3,2,2,1],it:0,sz:1});setBowl('gr',{c:[1,1,1,0],it:0,sz:0});setBowl('me',{c:[2,2,2,0],it:0,sz:0})};
 $('go').onclick=()=>on?leave():enter();
