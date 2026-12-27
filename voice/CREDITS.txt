@@ -1,4 +1,4 @@
-a・b・c・d・f・g・h と ja・jb・jc・jd・jf、ko・kf・kc・kg・ka、ma・mb・mc・md・mg の音声は、VOICEVOX で作った合成音声です。
+a・b・c・d・f・g・h と ja・jb・jc・jd・jf、ko・kf・kc・kg・ka、ma・mb・mc・md・mg、na・nb・nc・nd・ng、me の音声は、VOICEVOX で作った合成音声です。
 
   a/  VOICEVOX:玄野武宏
   b/  VOICEVOX:青山龍星
@@ -29,6 +29,13 @@ a・b・c・d・f・g・h と ja・jb・jc・jd・jf、ko・kf・kc・kg・ka、
   md/  VOICEVOX:玄野武宏
   mg/  VOICEVOX:九州そら
 
+  (味噌の店)
+  na/  VOICEVOX:青山龍星
+  nb/  VOICEVOX:玄野武宏
+  nc/  VOICEVOX:白上虎太郎
+  nd/  VOICEVOX:麒ヶ島宗麟
+  ng/  VOICEVOX:九州そら
+
   (家系の自分のコール)
   me/  VOICEVOX:剣崎雌雄
 
@@ -41,3 +48,14 @@ e/ は、食べる音の実録音を切り出して加工したものです (元
   z1〜z3  diggy        https://freesound.org/people/diggy/sounds/207836/
   z4・z5  marcjunker   https://freesound.org/people/marcjunker/sounds/204114/
   sip     scottc6115   https://freesound.org/people/scottc6115/sounds/204202/
+
+w/ は、中華鍋で炒める音です。下の実録音 (雨、火、水) を加工して重ね、鍋とお玉の金属音は計算で作りました (元の録音はすべて CC0、ESC-50 に収録のもの)。
+  jongrubbs        https://freesound.org/people/jongrubbs/sounds/202898/
+  j1987            https://freesound.org/people/j1987/sounds/73027/
+  Walter_Odington  https://freesound.org/people/Walter_Odington/sounds/26222/
+  kingsrow         https://freesound.org/people/kingsrow/sounds/182368/
+  SoundCollectah   https://freesound.org/people/SoundCollectah/sounds/158476/
+  sagetyrtle       https://freesound.org/people/sagetyrtle/sounds/145774/
+  laribum          https://freesound.org/people/laribum/sounds/213802/
+  Adam_N           https://freesound.org/people/Adam_N/sounds/164661/
+  BranRainey       https://freesound.org/people/BranRainey/sounds/142349/
