@@ -91,7 +91,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=fil
   <div><h3>一人のご飯がさびしいとき</h3><p>「家系の活気」で、一杯たのんでください。食券を買うとお好みを聞かれ、ライスは白飯かまぶしを選べます。</p></div>
   <div><h3>イヤホンの定位を試したいとき</h3><p>目を閉じて、湯切りが左前、扉が右うしろに聞こえるかを確かめてください。</p></div>
 </div></div>
-<div class="band"><div class="in" style="font-size:14px"><p style="margin:0">店主と店員の声：VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:白上虎太郎<br>お客さんの声：VOICEVOX:雀松朱司、VOICEVOX:麒ヶ島宗麟<br>ラジオの曲：しゃろう<br>食べる音：diggy、marcjunker、scottc6115（Freesound、CC0）<br>立体音響：ExoSpace（ROOM、Pro 14 v2、AIR 9）　© 麺屋おあしす (Menya Oasis)<br>入れた曲や録音は、このブラウザの中だけに保存され、送信されません。</p></div></div>
+<div class="band"><div class="in" style="font-size:14px"><p style="margin:0">店主と店員の声：VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:白上虎太郎<br>お客さんの声：VOICEVOX:雀松朱司、VOICEVOX:麒ヶ島宗麟<br>あなたのコールの声：VOICEVOX:剣崎雌雄<br>ラジオの曲：しゃろう<br>食べる音：diggy、marcjunker、scottc6115（Freesound、CC0）<br>立体音響：ExoSpace（ROOM、Pro 14 v2、AIR 9）　© 麺屋おあしす (Menya Oasis)<br>入れた曲や録音は、このブラウザの中だけに保存され、送信されません。</p></div></div>
 <button id="dark" hidden>画面をタップすると戻ります</button>
 <script>
 /*SYNTH*/
@@ -987,7 +987,7 @@ const setVol=(t=.3)=>master&&master.gain.setTargetAtTime(on?Math.pow($('vol').va
 const VO={},VN={a:'元気（玄野武宏）',b:'熱い（青山龍星）'};let voice='a';try{if(localStorage.getItem('menya-voice')==='b')voice='b'}catch{}
 async function vo(n,alt,dir=voice){const k=dir+'/'+n;if(VO[k])return VO[k];try{const q=await fetch('voice/'+k+'.mp3');if(!q.ok)throw 0;return VO[k]=await ctx.decodeAudioData(await q.arrayBuffer())}catch{return alt?VO['alt/'+n]||(VO['alt/'+n]=toBuf(alt())):null}}
 async function voices(){const[a,b,c,d]=await Promise.all([vo('ira1',synth.irasshai),vo('ira2',synth.irasshai),vo('ask',synth.ask),vo('ari',synth.arigato)]);B.master=[a,b];B.ask=[c];B.arigato=[d]}
-const orderVoice=o=>Promise.all([vo('rep_'+o.join(''),()=>synth.repeat(o)),vo('or_'+o.join('')),vo('it_'+'rc'[menu[0]]+menu[1]),vo('omc',synth.omachi)]);
+const orderVoice=o=>Promise.all([vo('rep_'+o.join(''),()=>synth.repeat(o)),vo('or_'+o.join('')),vo('it_'+'rc'[menu[0]]+menu[1]),vo('omc',synth.omachi),vo('c_'+o.join(''),null,'me')]);const myCall=o=>o.every(v=>v===1)?'全部ふつうで':`麺${OPT[0][1][o[0]]}、味${OPT[1][1][o[1]]}、油${OPT[2][1][o[2]]}で`;
 $('vsel').innerHTML=Object.entries(VN).map(([k,v])=>`<button data-v="${k}" aria-pressed="${k===voice}">${v}</button>`).join('');
 $('vsel').onclick=async e=>{const b=e.target.closest('button');if(!b)return;voice=b.dataset.v;try{localStorage.setItem('menya-voice',voice)}catch{}for(const c of $('vsel').children)c.setAttribute('aria-pressed',String(c===b));if(master&&B.master){await voices();if(crew())loadCalls();if(on&&!seq.length)fire(by('master'),B.master[0],1,true)}cap(`店主の声：${VN[voice]}`)};
 let ready=null;async function enter(){if(!ready){try{ctx=new AC({sampleRate:48000,latencyHint:'playback'})}catch{ctx=new AC()}const g=$('go');g.disabled=true;cap('仕込み中です…');ready=build(p=>cap(`仕込み中です… ${p}%`))}const rs=ctx.resume();await ready;try{await rs}catch{}$('go').disabled=false;if(on)return;on=true;$('go').textContent='店を出る';setVol();sched();fire(by('door'));loadCalls().then(()=>on&&crew()&&!wait&&SC.ira());setTimeout(()=>on&&!crew()&&mode!=='仕込み中'&&fire(by('master')),1500);cap(MODES[mode].t);arm()}
@@ -1036,10 +1036,10 @@ const W=w=>crew()?w:'master',tell2=(w,n,g=1.1)=>shout(W(w),n,g),q=(k,t)=>`${t}�
 function openAsk(k){stage=k;drawAsk();$('ask').hidden=false;$('ask').scrollIntoView({block:'nearest',behavior:'smooth'})}
 let wait=false;$('orderb').onclick=async()=>{if(seq.length||wait)return;if(!on){wait=true;await enter();wait=false;if(!on)return}loadCalls();orderVoice(pref);clearBowl();seq=[0];openAsk(0);cap(q('vend','券売機で食券を選んでください'))};
 $('askno').onclick=()=>{stopSeq();cap('またあとで、たのんでください。')};
-$('askok').onclick=()=>{const k=stage;stopSeq();if(!on)return;seq=[0];orderVoice(pref);
+$('askok').onclick=()=>{const k=stage;stopSeq();if(!on)return;seq=[0];const vp=orderVoice(pref),tk=seq,next=()=>{if(!menu[2]){cook(null);return}later(.2,()=>{tell2('sa','s_tic');cap(q(W('sa'),'「食券、いただきます！」'))});later(2.2,()=>{tell2('sa','r_ask');cap(q(W('sa'),'「白飯か、まぶし、どっちですか？」'))});later(2.9,()=>openAsk(2))};
   if(k===0){fire(by('vend'),0,1.15);cap(q('vend','食券を買いました'));later(2+Math.min(3,Math.max(0,freeAt(W('sb'),4)-nowS()-2)),()=>{if(crew())shout('sb','s_ask',1.1);else{fire(by('master'),B.ask[0],1.15,true);bubble(by('master'),'お好みは？')}cap(crew()?q('sb','「お好み、ありますか？」'):q('master','「お好みは？」'))});later(2.5,()=>openAsk(1));return}
-  if(!menu[2]){cook(null);return}
-  later(.2,()=>{tell2('sa','s_tic');cap(q(W('sa'),'「食券、いただきます！」'))});later(2.2,()=>{tell2('sa','r_ask');cap(q(W('sa'),'「白飯か、まぶし、どっちですか？」'))});later(2.9,()=>openAsk(2))};
+  vp.then(r=>{if(!on||seq!==tk)return;const b=r[4];if(b)mine('mouth',b,1.15);cap(`あなた「${myCall([...pref])}」`);later((b?b.duration:1)+.5,next)})};
+//
 const AJI={nin:['刻みにんにくをひとさじ。ぐっとパンチが出ました'],sho:['おろし生姜を少し。後味がすっきりします'],tou:['豆板醤をひとさじ。辛みとコクが入りました'],su:['お酢をひと回し。最後まで軽く食べられます']};let ajiDo=null;
 $('aji').onclick=e=>{const b=e.target.closest('button');if(b&&ajiDo)ajiDo(b.dataset.x)};
 async function cook(rc){stopSeq();if(!on)return;const o=[...pref],[n,a,y]=o,[it,sz]=menu,S=(k,b,g,raw)=>()=>fire(by(k),b,g,raw),V=synth;seq=[0];cap('…');const[rep,orb,itb,omc]=await orderVoice(o);seq=[];if(!on)return;

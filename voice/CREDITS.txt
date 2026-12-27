@@ -27,6 +27,9 @@ a・b・c・d・f と ja・jb・jc・jd・jf、ko・kf・kc・kg・ka、ma・mb�
   md/  VOICEVOX:玄野武宏
   mg/  VOICEVOX:九州そら
 
+  (家系の自分のコール)
+  me/  VOICEVOX:剣崎雌雄
+
 使うときは、上のクレジットの記載と、VOICEVOX および各音声ライブラリの利用規約に従ってください。
   https://voicevox.hiroshiba.jp/
   https://www.virvoxproject.com/voicevoxの利用規約

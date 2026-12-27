@@ -50,6 +50,7 @@
 ## クレジット
 
 - 店主・女将・店員の声: VOICEVOX:玄野武宏、VOICEVOX:青山龍星、VOICEVOX:白上虎太郎、VOICEVOX:九州そら、VOICEVOX:麒ヶ島宗麟、VOICEVOX:雀松朱司、VOICEVOX:WhiteCUL
+- 家系の自分のコール: VOICEVOX:剣崎雌雄
 - お客さんの声とお手本: VOICEVOX:雀松朱司、VOICEVOX:麒ヶ島宗麟、VOICEVOX:ちび式じい、VOICEVOX:玄野武宏、VOICEVOX:白上虎太郎、VOICEVOX:九州そら
 - ラジオの曲: しゃろう
 - 食べる音: diggy、marcjunker、scottc6115 (Freesound、CC0)
